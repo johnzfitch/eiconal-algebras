@@ -4,7 +4,9 @@
 
 John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](https://orcid.org/0009-0007-7953-1531)
 
-<!-- doi -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25740848.svg)](https://doi.org/10.5281/zenodo.25740848)
+
+**DOI:** [10.5281/zenodo.25740848](https://doi.org/10.5281/zenodo.25740848) (all versions; resolves to the latest). Release `v1.0.0` is archived as [10.5281/zenodo.25740849](https://doi.org/10.5281/zenodo.25740849).
 
 The paper is [`eiconal26.pdf`](eiconal26.pdf), 44 pages. This repository also has the LaTeX source and the code.
 
