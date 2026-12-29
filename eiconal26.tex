@@ -1,0 +1,2913 @@
+% =============================================================================
+% Eiconal algebras in dimension twenty-six
+% Built with the Etch & Sketch v2.5 LuaLaTeX kit:  ./build.sh eiconal26.tex
+% =============================================================================
+\documentclass[11pt,letterpaper]{article}
+\usepackage{etch-math}
+\usepackage{etch-schematic}
+\usepackage{etch-plot}
+
+\DeclareMathOperator{\Der}{Der}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\LieStab}{LieStab}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\slL}{\mathfrak{sl}}
+\newcommand{\ff}{\mathfrak{f}_4}
+\newcommand{\ee}{\mathfrak{e}_6}
+\newcommand{\hh}{\mathfrak{h}}
+\newcommand{\gfr}{\mathfrak{g}}
+\newcommand{\Oct}{\mathbb{O}}
+\newcommand{\Jspin}{J_{\mathrm{spin}}}
+\newcommand{\Rstar}{\mathcal{R}_\star}
+
+\begin{document}
+
+\begin{center}
+\estitle{Eiconal Algebras in Dimension Twenty-Six}\\[4pt]
+\essubtitle{A dichotomy, a defect--curvature partition of unity, and seven
+constructions of the Albert algebra}
+\end{center}
+
+\vspace{0.4em}
+\begin{center}
+{\normalsize John Zachary Fitch}\\[3pt]
+{\footnotesize Independent Researcher \,\textperiodcentered\, \texttt{zack@internetuniverse.org} \,\textperiodcentered\, ORCID \href{https://orcid.org/0009-0007-7953-1531}{0009-0007-7953-1531}}\\[3pt]
+{\eshead\footnotesize August 2026, revised December 2026}
+\end{center}
+
+\esrule
+
+\section*{Abstract}
+
+The hermitian $3\times3$ matrices over the octonions form the Albert algebra, of
+dimension $27$. Its elements of trace zero form a space $V$ of dimension $26$.
+Multiply two of them in this algebra, remove the trace from the result, and call what is
+left $x\star y$. With the trace form $B$ this product satisfies
+$B(x\star y,z)=B(x,y\star z)$ and $x\star(x\star x)=\tfrac16B(x,x)x$.
+
+We start from these two identities. Let $k$ be a field of characteristic zero. A
+\emph{nondegenerate eiconal algebra} $(V,B,\star)$ over $k$ is a
+finite-dimensional space with a nondegenerate symmetric form $B$ and a commutative
+product $\star$ that satisfies both. If we add a unit $e$, we get a cubic Jordan
+algebra $J=ke\oplus V$, the \emph{unitization}, and we get $V$ back from $J$. This
+is an equivalence. We prove that for $\dim V=26$ the unitization has generic degree
+exactly three, and that it is therefore either an Albert algebra or
+$k\oplus\Jspin(25)$, where $\Jspin(25)$ is the Jordan algebra of a quadratic form in
+$25$ variables. This is contained in the known classification of pseudocomposition
+algebras. Both cases occur. So the cubic-norm axioms together with dimension,
+degree, and the real trace form do not characterize the Albert algebra. But any
+invariant that separates the two cases recognizes it among these algebras $J$.
+
+Two such invariants come directly from the product. The defect map $D_c$ on
+$\so(V,B)$ measures how an infinitesimal rotation of $V$ changes the cubic tensor
+$B(x\star y,z)$, and its kernel is exactly the algebra $\Der(J)$ of derivations. The
+curvature operator $\Rstar$ on $\Lambda^2V\cong\so(V,B)$ is built from commutators of the
+multiplications $L_xy=x\star y$, and its image is exactly $\Der(J)$. The dimension of
+$\Der(J)$ is $52$ for the Albert algebra and $300$ in the other case. In every
+dimension $n$ the two operators satisfy
+\[
+  D_c^{*}D_c=\tfrac{n+10}{2}\,I-12\,\Rstar-\tfrac32\{L_\rho,\,\cdot\,\}.
+\]
+Here $\rho$ is the vector with $B(\rho,x)=\Tr L_x$ for all $x$. The traces of both
+operators are given in closed form in $n$ and $B(\rho,\rho)$. For $n\ge3$ the identity
+leads to a second dichotomy that uses no classification of Jordan algebras: either
+$\rho=0$ and $J$ is simple, or $J\cong k\oplus\Jspin(n-1)$ and
+$B(\rho,\rho)=(n-2)^2/6$. In both cases
+$D_c^{*}D_c=\tfrac{n+10}{2}(I-\Pi_{\Der J})$, where $\Pi_{\Der J}$ is the orthogonal
+projection onto $\Der(J)$. For $n=26$ the coefficient is $18$, and $\Rstar$ is
+$\tfrac32\Pi_{\Der J}$ for the Albert algebra and $\tfrac12\Pi_{\Der J}$ in the other
+case. So for the Albert algebra $I=\tfrac1{18}D_c^{*}D_c+\tfrac23\Rstar$, a partition of
+unity into two orthogonal projections. If $\rho=0$ and $n\ge3$, then $n$ is $5$, $8$,
+$14$ or $26$, and for $n=26$ the product $\star$ itself gives the octonions over the
+algebraic closure $\bar k$. This uses no classification either.
+
+Finally, let $k$ be algebraically closed. We show that a $52$-dimensional Lie
+algebra that acts irreducibly on a $26$-dimensional space and contains no nonzero
+scalars is $\ff$ on its minimal module. This gives seven constructions of the Albert
+algebra. They start from a bare cubic on a $26$-space, a rank-$52$ projector on
+$\Lambda^2V$, an embedded $273$-plane, a two-level self-adjoint operator, an algebraic
+curvature operator, a defect tensor, and an abstract $\ff$, each under conditions that
+produce this Lie algebra. In dimension $27$ a cubic with an irreducible stabilizer of
+dimension $78$ gives an Albert isotopy class, and a basepoint where the cubic
+is not zero gives a unital Albert algebra.
+
+\section{Introduction}
+
+Take a real symmetric $3\times3$ matrix of trace zero, say $x=\mathrm{diag}(1,-1,0)$.
+Its square is $\mathrm{diag}(1,1,0)$. The trace of the square is $2$, so we subtract
+$\tfrac23$ from each diagonal entry and get
+$x\star x=\mathrm{diag}(\tfrac13,\tfrac13,-\tfrac23)$, which has trace zero again. Now
+multiply once more by $x$. The result is
+$x\star(x\star x)=\mathrm{diag}(\tfrac13,-\tfrac13,0)=\tfrac13x$, a multiple of the
+matrix that we started with.
+
+This happens for every such matrix. For symmetric matrices $x,y$ of trace zero put $x\star y=\tfrac12(xy+yx)-\tfrac13\Tr(xy)I$ and
+$B(x,y)=\Tr(xy)$. If $\Tr x=0$, the Cayley--Hamilton theorem says that
+$x^3=\tfrac12\Tr(x^2)\,x+\det(x)I$. In $x\star(x\star x)$ we subtract
+$\tfrac13\Tr(x^2)\,x$ from $x^3$, and then the multiple of $I$ that makes the trace zero.
+Since $\tfrac12-\tfrac13=\tfrac16$, what is left is
+\[
+  x\star(x\star x)=\tfrac16B(x,x)\,x .
+\]
+For $4\times4$ matrices, with $\tfrac14$ in place of $\tfrac13$, no such identity holds.
+There $y=\mathrm{diag}(1,1,-1,-1)$ has $y^2=I$, so $y\star y=0$ and $y\star(y\star y)=0$, but $B(y,y)=4$.
+
+The entries of the $3\times3$ matrices need not be real. The identity also holds for
+hermitian matrices over the complex numbers, the quaternions and the octonions, if we
+replace $\Tr(xy)$ by the trace of $\tfrac12(xy+yx)$. The
+spaces of trace-zero matrices then have the dimensions $5$, $8$, $14$ and $26$. The last
+one belongs to the Albert algebra $H_3(\Oct)$. It consists of all hermitian $3\times3$
+matrices over the octonions $\Oct$, with the product $x\circ y=\tfrac12(xy+yx)$, and has
+dimension $27$.
+
+The Albert algebra is usually met through a presentation of this kind. One writes
+$H_3(\Oct)$, or a first Tits construction, or a cubic norm structure, and the algebra
+comes with coordinates. Each presentation shows some of the structure and hides the
+rest. The octonions, for example, are the starting point of $H_3(\Oct)$, but most other
+presentations do not mention them.
+
+This paper starts from the identity. Fix a $26$-dimensional space $V$ with a
+nondegenerate symmetric form $B$ and a commutative product $\star$, and ask for two
+things: $B(x\star y,z)=B(x,y\star z)$, and $x\star(x\star x)=\tfrac16B(x,x)x$. We call
+$(V,B,\star)$ an \emph{eiconal algebra}. The name comes from the cubic form
+$C(x)=\tfrac13B(x\star x,x)$. Its gradient is $x\star x$, and the second identity says
+that this gradient has squared length $\tfrac16B(x,x)^2$ (\Cref{cor:pde}). An equation
+that prescribes the length of a gradient is called an eiconal equation.
+
+If we add a unit $e$ to $V$ and put the trace part back into the product, we get a cubic
+Jordan algebra $J=ke\oplus V$ of dimension $27$, the \emph{unitization} (\Cref{sec:conventions}
+gives the definitions). From $J$ we get
+$V$ back as the elements of trace zero, so the two contain the same information
+(\Cref{thm:unitization}). If we start from the octonion matrices, $J$ is the Albert
+algebra. What else can $J$ be?
+
+\subsection{The dichotomy}
+
+There is one other case. In characteristic zero the unitization of a nondegenerate
+$26$-dimensional eiconal algebra is either an Albert algebra or $k\oplus\Jspin(25)$, and
+there is no third possibility (\Cref{thm:dichotomy}). This is contained in a known
+classification (\Cref{sec:standard}).
+
+The algebra $\Jspin(m)$, a \emph{spin factor}, consists of the sums $a1+u$ of a number
+and a vector with $m$ coordinates. The product of two vectors is their inner product
+times $1$. For $m=2$, over $\mathbb{R}$, these are the symmetric $2\times2$ matrices. We call the two cases
+the \emph{Albert branch} and the \emph{spin branch}.
+
+The spin branch is hard to tell from the Albert algebra. It satisfies every cubic-norm
+axiom, and it splits as $1+26$ in the same way. If the form is definite over
+$\mathbb{R}$, it is formally real: a sum of squares is zero only if every square
+is zero. Its trace form is then isometric to the compact Albert trace form.
+
+This has two consequences. First, no argument that rests only on the cubic-norm
+identities together with dimension, degree, and the real trace form can identify an
+Albert algebra, because the spin branch passes all of these tests. Second, \emph{any}
+invariant that separates the two branches is a complete recognition theorem. If it has
+the Albert value, then $J$ is an Albert algebra, and nothing more has to be checked. The
+dimension of the algebra of derivations is such an invariant. It is $52$ on one branch and $300$ on the
+other. Simplicity, speciality, the Peirce profile at a primitive idempotent, and the
+dimension of the space of invariant quadratic forms on $V$ also separate the branches.
+\Cref{sec:recognition} explains these terms, and \Cref{thm:recognition} is the full list.
+
+\subsection{Defect and curvature}
+
+Two operators, built directly from $(V,B,\star)$, separate the branches. Both have to do
+with infinitesimal rotations of $V$. These are the operators $A$ with
+$B(Ax,y)=-B(x,Ay)$, and they form the Lie algebra $\so(V,B)$, which we identify with
+$\Lambda^2V$.
+
+A rotation of $V$ need not respect the product. Take the symmetric $3\times3$ matrices
+of trace zero, where $\dim V=5$ and $\so(V,B)$ has dimension $10$. A skew-symmetric
+matrix $S$ gives the operator $x\mapsto Sx-xS$, which comes from rotating the coordinates
+of $\mathbb{R}^3$ and is a derivation of $\star$. These operators form a space of dimension
+$3$. The other rotations of the $5$-space change the product.
+
+The first operator measures this change. The \emph{defect map} $D_c$ sends
+$A\in\so(V,B)$ to the infinitesimal change, up to sign, of the symmetric cubic tensor
+$c(x,y,z)=B(x\star y,z)$ under $A$. Its kernel is exactly $\Der(J)$
+(\Cref{thm:defectkernel}). The step that needs care is that every derivation of $J$ maps
+$V$ to itself. For this one would like to use the regular trace $x\mapsto\Tr L_x$, the
+trace of the multiplication operator. But when $J$ is a sum of simple algebras, it is in general
+\emph{not} proportional to the generic Jordan trace, which for matrices is the usual trace. On the
+spin branch the two differ by a factor of $1$ on one summand and $13$ on the other. So we use the
+generic minimal polynomial, which for matrices is the characteristic polynomial, and an automorphism
+over the dual numbers.
+
+The second operator produces derivations. Take the commutator $[L_x,L_y]$ of two
+multiplications of $V$ and add $\tfrac13x\wedge y$, where $x\wedge y$ is the operator
+$z\mapsto B(y,z)x-B(x,z)y$. For the symmetric matrices this is the
+operator $z\mapsto Sz-zS$ with the skew-symmetric matrix $S=\tfrac14(xy-yx)$. In general
+these operators assemble into a self-adjoint algebraic curvature operator $\Rstar$ on
+$\Lambda^2V$, and its image is again $\Der(J)$ (\Cref{thm:curvature}).
+
+So $\Der(J)$ is the kernel of one operator and the image of the other. The ranks of
+$D_c$ and $\Rstar$ add up to $325$, the dimension of $\Lambda^2V$. They are $273$ and
+$52$ on the Albert branch, and $25$ and $300$ on the spin branch.
+
+\subsection{The traces}
+
+We can compute the traces of both operators without knowing $J$. Replace $x$ by a sum of
+three vectors in $x\star(x\star x)=\tfrac16B(x,x)x$. This gives the polarized identity,
+which is linear in each of three vectors. Then put a basis vector and its dual in two of
+the places and sum over the basis. The traces that we get depend only on $n=\dim V$ and on one
+vector, the \emph{metric trace vector} $\rho$, with $B(\rho,x)=\Tr L_x$ for all $x$. By
+\Cref{prop:curvtrace} and \Cref{prop:defecttrace},
+\[
+  \Tr\Rstar=\frac{n(n-2)}{8}+\frac34B(\rho,\rho),
+  \qquad
+  \Tr(D_c^{*}D_c)=\frac{n(n+1)(n+2)}{4}-\frac{3(n+5)}{2}B(\rho,\rho).
+\]
+These hold for every nondegenerate eiconal algebra, in every dimension. So at $n=26$ a
+single number separates the two branches, $B(\rho,\rho)$. The vector $\rho$ is invariant
+under $\Der(J)$. On the Albert branch it is zero, because $V$ carries no nonzero
+$\ff$-invariant vector. On the spin branch $V$ does carry one, and $B(\rho,\rho)=96$. The
+rest is arithmetic. On the Albert branch the traces are $78=26\cdot24/8$ and
+$4914=26\cdot27\cdot28/4$, and on the spin branch they are $150$ and $450$.
+
+The two operators are connected before any trace is taken. \Cref{prop:defecttrace} proves
+that
+$D_c^{*}D_c=\tfrac{n+10}{2}I-12\Rstar-\tfrac32\{L_\rho,\,\cdot\,\}$ on
+$\so(V,B)$. We also have $D_c\Rstar=0$, because $\Rstar$ takes its values in the kernel of
+$D_c$. On each branch the two relations together determine the operators (\Cref{thm:spectral}):
+\[
+  \Rstar=\tfrac32\Pi_{52},\quad D_c^{*}D_c=18\,\Pi_{273},\quad
+  I=\tfrac1{18}D_c^{*}D_c+\tfrac23\Rstar
+  \qquad\text{(Albert branch).}
+\]
+Here $\Pi_{\Der J}$ is the orthogonal projection of $\Lambda^2V$ onto $\Der(J)$,
+and on the Albert branch $\Pi_{52}=\Pi_{\Der J}$ and $\Pi_{273}=I-\Pi_{\Der J}$. The last
+formula is a partition of unity: the scaled defect and the scaled curvature are two
+complementary projections. The defect coefficient $18$ is the same on both branches, so
+$D_c^{*}D_c=18(I-\Pi_{\Der J})$ holds for every nondegenerate eiconal algebra of dimension
+$26$. The curvature coefficient is $\tfrac32$ on the Albert branch and $\tfrac12$ on the
+spin branch.
+
+The same relation works in every dimension $n\ge3$ and needs no classification
+of Jordan algebras. \Cref{thm:tracevector} shows that $\rho$ alone decides the
+structure. If $\rho=0$ then $J$ is simple, $\Der(J)$ acts irreducibly on $V$
+even over the algebraic closure, and $\dim\Der(J)=3n(n-2)/(n+10)$. For the symmetric
+$3\times3$ matrices, with $n=5$, this is $45/15=3$, as above. If
+$\rho\neq0$ then $J\cong k\oplus\Jspin(n-1)$. The defect coefficient is
+$(n+10)/2$ in both cases.
+
+For $n=26$ this leads to a second proof of the dichotomy, in which \Cref{blem:rigidity}
+replaces the classification of Jordan algebras (\Cref{rem:secondproof}). A third proof uses
+neither the classification of Jordan algebras nor that of simple Lie algebras. If $\rho=0$
+and $n\ge3$, then $n$ is $5$, $8$, $14$ or $26$ (\Cref{thm:fourdims}). These are the four
+dimensions of the matrix examples. For $n=26$ the product $\star$ gives the octonions over
+$\bar k$ and an isomorphism $J\otimes\bar k\cong H_3(\Oct)$ (\Cref{thm:coordinates}).
+
+\subsection{Constructions}
+
+We can also go in the other direction and build the Albert algebra from less than the
+product. In this subsection $k$ is algebraically
+closed, except in the last item of the list. The main step is \Cref{blem:rigidity}: a
+$52$-dimensional Lie algebra acting irreducibly on a $26$-dimensional space
+and containing no nonzero scalars must be $\ff$ on its minimal module. Here $\ff$ is the
+Lie algebra of derivations of the Albert algebra, and its minimal module is the smallest nontrivial
+one. The proof counts dimensions. If the Lie
+algebra were a sum of two or more ideals, $V$ would be a tensor product, and
+$26=2\cdot13$ is the only nontrivial factorization. The $3$-dimensional Lie algebra $\slL_2$
+would act on the factor of dimension $2$, and a simple Lie algebra of dimension $52-3=49$ on the other.
+There is none. In dimension $52$ there is exactly one simple Lie
+algebra.
+
+On the $26$-dimensional module $\ff$ has, up to a factor, only one invariant quadratic form
+and only one invariant cubic form. So this Lie algebra
+determines $(B,C)$ up to scale, and the eiconal normalization fixes the scale.
+Each of the following therefore reconstructs the Albert algebra
+(\Cref{thm:fiftytwo} and its corollaries):
+
+\begin{esitemize}
+  \item a bare cubic form on a $26$-space whose infinitesimal stabilizer, the Lie algebra
+        of the operators that preserve it infinitesimally, has dimension $52$ and acts irreducibly;
+  \item a rank-$52$ idempotent on $\Lambda^2V$ whose image is bracket
+        closed, that is, a Lie subalgebra of $\so(V,B)$, and irreducible, self-adjointness not being
+        needed;
+  \item a $273$-dimensional subspace of $\Lambda^2V$ whose orthogonal
+        complement is bracket closed and irreducible;
+  \item a self-adjoint operator with two eigenvalues (a two-level operator), or an algebraic
+        curvature operator, with a $52$-dimensional eigenspace of the same kind;
+  \item an arbitrary cubic tensor whose defect kernel has dimension $52$ and
+        acts irreducibly;
+  \item an abstract simple Lie algebra of type $F_4$;
+  \item and, when the eiconal identities are already known,
+        $\dim\ker D_c=52$ alone, with no irreducibility hypothesis at all and
+        over every $k$ (\Cref{cor:central}).
+\end{esitemize}
+
+The $27$-dimensional counterpart is \Cref{thm:e6}. A cubic $N$ on a $27$-space
+with a $78$-dimensional irreducible stabilizer is the Cartan cubic, the norm of an Albert algebra. It
+determines an Albert isotopy class, that is, an Albert algebra up to the choice of its
+unit. If we choose a basepoint $e$ with $N(e)\neq0$, we get a unital Albert algebra. The stabilizer of
+the cubic has dimension $78$, and the part that also fixes $e$ has dimension $52$. The
+difference is $26$, the dimension of $V$.
+
+\subsection{What is standard and what is not}
+\label{sec:standard}
+
+Nondegenerate eiconal algebras are known under another name. With
+$(x|x)=\tfrac16B(x,x)$, identity \eqref{eq:E} becomes $x\star(x\star x)=(x|x)\,x$,
+which defines the \emph{pseudocomposition algebras} of Meyberg and Osborn
+\cite{MO93}. That \eqref{eq:M} follows from it is a theorem of Elduque and Okubo
+\cite[Theorem~12]{EO00}, quoted in \cite[\S4.1]{FT26}. Those with a
+nondegenerate form are classified in terms of Jordan algebras over every field
+of characteristic not $2$ or $3$. The classification is stated in \cite[Theorem~4.22]{FT26},
+which credits it to Meyberg and Osborn \cite{MO93}, Elduque and Okubo
+\cite[Theorem~5]{EO00}, and McCrimmon. The
+eiconal--Jordan correspondence, the degree-three lemma (\Cref{lem:degree}) and
+the dichotomy (\Cref{thm:dichotomy}) are contained in that classification. That
+$ke\oplus V$ is a Jordan algebra is Remark~3 after \cite[Theorem~5]{EO00}, quoted in
+\cite[\S4.4]{FT26}, and over
+$\mathbb{R}$ and $\mathbb{C}$ the correspondence is Tkachev's \cite{TK14,TK16}. The
+three results are proved here in the normalization \eqref{eq:product}, on which every
+later constant depends. Springer's cubic construction \cite{Springer62,McC69,SV00},
+the classification of semisimple Jordan algebras of degree three \cite{Jacobson68,SV00}, and the
+classification and small representations of simple Lie algebras
+\cite{Bourbaki,OV90} are used as stated.
+
+\Cref{thm:tracevector} and the results on the case $\rho=0$ have precedents. Over
+$\mathbb{R}$, with $B$ definite and $n\ge3$, Cartan showed that harmonic cubic
+solutions of the eiconal equation exist only in dimensions $5,8,14,26$, and Tkachev
+\cite{TK10}, who recalls Cartan's theorem, showed that the only other solutions
+are one reducible family, which is not harmonic. His proof finds the four
+dimensions without Cartan's theorem. Over an algebraically closed field of
+characteristic zero, and for $n\ge3$, one can read off from the classification that
+$\rho=0$ exactly when $J$ is simple \cite[Table~8]{FT26}. In the case $\rho=0$, the
+splitting of $\Lambda^2V$ into two eigenspaces and the formula $3n(n-2)/(n+10)$ are
+in Cvitanovi\'c's treatment of the $F_4$ family \cite[Sec.~19.1]{Cvitanovic08}, where
+they are derived from the polarized identity for an irreducible module. The next section there
+restricts $n$ \cite[Sec.~19.2]{Cvitanovic08}. It splits the tensor product of $V$ with the
+adjoint representation. This gives $n\le26$, and for $n<26$ one of the parts has the dimension
+\[
+  \frac{n(n-2)(n-5)(14-n)}{2(n+10)(n+16)},
+\]
+which is negative for $14<n<26$. So $n=26$ or $n\le14$. Since the dimensions of the parts and
+$3n(n-2)/(n+10)$ are integers, only $n=5,8,14,26$ remain for $n\ge3$, as in
+\cite[Table~21.1]{Cvitanovic08}. The bound $n\le26$ comes from a sum of squares of real numbers, so
+this argument is for a definite form over $\mathbb{R}$. The
+construction of a composition algebra on a Peirce subspace, and the isomorphism
+with the hermitian $3\times3$ matrices over it, as in
+\Cref{thm:coordinates}, go back to Springer \cite{Springer59}, whose work is
+summarized in \cite[pp.~98--100]{Mars66}. The conditions (a)--(c) there, under
+which Springer worked, are those of a nondegenerate eiconal algebra with a unit
+added.
+
+\Cref{prop:converse} is known in part. Over $\mathbb{R}$ its first step, that $ke\oplus V$ is a
+Jordan algebra when $D_c\Rstar=0$, comes from affine differential geometry. There $\star$ is given by
+the cubic form of a hypersurface at one point. If this cubic form is parallel, the curvature operators are
+derivations of $\star$, and this is the condition $D_c\Rstar=0$. Hildebrand
+\cite[Theorems~4.1, 4.9 and~4.13]{Hildebrand15} showed that the centro-affine hypersurfaces with
+parallel cubic form correspond to the real unital Jordan algebras with a nondegenerate
+associative form. Kobayashi \cite[\S4]{Kobayashi26} treats definite metrics and adds the unit with
+the formula that we use. The Jordan algebras there can have any degree, so $D_c\Rstar=0$ alone does not give
+\eqref{eq:E}. Over other fields, the equation $\delta_{x,x\star x}=0$ in our proof is
+the criterion of \cite[Lemma~4.15]{FT26}. The identity \eqref{eq:defectidentity} has a precedent for
+$\rho=0$. For $n\ge3$ it then says that $\Tr L_x^2$ is a fixed multiple of $B(x,x)$. Over
+$\mathbb{R}$, with $B$ definite, this means that $C$ is harmonic and that its Hessian has squared norm
+proportional to $|x|^2$. Fox \cite{Fox21} studied these cubics and found
+examples in every dimension $n\ge2$. A suitable multiple of $x_1x_2x_3$ on $\mathbb{R}^3$ is one of them, and
+it does not satisfy \eqref{eq:E}.
+
+The test of \Cref{rem:glennie} is also known in substance. Glennie \cite{Glennie66} found $G_8$.
+McCrimmon states that a semiprimitive Jordan algebra is special as soon as it satisfies one
+$s$-identity that does not vanish on the Albert algebra, such as $G_8$ \cite[II.7.4]{McCrimmon04}, and shows with
+explicit elements that $G_8$ does not vanish there \cite[Theorem~B.5.3]{McCrimmon04}. With the
+dichotomy this gives the test. The elements in \Cref{rem:glennie} are another choice, for which the whole value
+is short to compute.
+
+The following were not found in the literature searched: the identification of
+$\ker D_c$ and $\im\Rstar$ with $\Der(J)$ over an arbitrary characteristic-zero
+field; the closed trace formulas and the two spectral constants; the relation
+between $D_c^{*}D_c$, $\Rstar$ and $L_\rho$, and the proof of
+\Cref{thm:tracevector} from it without classification; the statement that \eqref{eq:defectidentity} and
+$D_c\Rstar=0$ together imply \eqref{eq:E} over a field of characteristic zero
+(\Cref{prop:converse}); and the constructor list
+organized around \Cref{blem:rigidity}. That the operators $\delta_{x,y}$, from
+which $\Rstar$ is built, are derivations is also in \cite[Lemma~9.1]{FT26}, and that
+they span $\Der(J)$ follows from the theorem that the derivations of a semisimple
+Jordan algebra are inner \cite[Ch.~V]{Jacobson68}. For \Cref{prop:converse} we searched arXiv and the web, but
+not the review databases. We did not have the full text of \cite{MO93} and \cite{EO00}, so we cannot
+exclude that a result in this list is in one of these two papers. What we say about their theorems is taken
+from \cite[\S\S4.1 and~4.4]{FT26}. For \eqref{eq:M} we could also read the abstract of \cite{EO00}, which says
+that the form of every pseudocomposition algebra is associative.
+
+\Cref{sec:status} lists which results are proved outright, which rest on
+the three cited results, and which questions remain open.
+\Cref{sec:verify} describes the checks in exact arithmetic and the script
+supplied with the paper. The entries of \Cref{tab:ledger}, except the generic
+degree, simplicity and speciality, were checked in rational
+arithmetic on explicit models. Two of them, the rank of $\Rstar$ and the dimension of $\ker D_c$,
+require elimination. Elimination modulo a prime bounds the first from below and the second from
+above, and by \Cref{thm:curvature} the two bounds meet.
+
+\section{Conventions}
+\label{sec:conventions}
+
+A \emph{Jordan algebra} has a commutative product $\circ$ that need not be associative but
+satisfies $x^2\circ(x\circ y)=x\circ(x^2\circ y)$. Every associative algebra gives one, with
+$x\circ y=\tfrac12(xy+yx)$. A Jordan algebra is \emph{special} if it is contained in one of
+these, and \emph{exceptional} if it is not. For example, the symmetric matrices of a fixed
+size form a special Jordan algebra.
+
+\begin{hypothesis}[Standing hypotheses]\label{hyp:standing}
+Throughout, $k$ is a field of characteristic zero and all algebras and modules
+are finite-dimensional over $k$. In particular $\tfrac12,\tfrac13\in k$, so
+the linear and quadratic Jordan formalisms agree and
+$U_xy=2x\circ(x\circ y)-x^2\circ y$; we work in the linear formalism, writing
+$\circ$ for the Jordan product. Jordan algebras are unital unless the contrary
+is said; \cite{McCrimmon04} is a general reference for them. Where a statement
+needs only $6\in k^\times$, or only that $k$ be
+algebraically closed, that is said at the statement. Neither splitness nor
+reducedness nor the division property is ever assumed; scalar extension is
+always announced.
+\end{hypothesis}
+
+The word \emph{central} in the next definition means that no linear operators except the
+scalars commute with all multiplications. For a simple algebra it is the same to ask that
+the algebra stays simple after every extension of scalars.
+
+\begin{definition}[Albert algebra]\label{def:albert}
+An \emph{Albert algebra} over $k$ is a central simple exceptional Jordan
+algebra. It is then necessarily of dimension $27$ and of degree $3$, and becomes
+$H_3(\Oct_{\mathrm{split}})$ after a suitable field extension
+\cite[\S5.1--5.5]{SV00}. A survey is \cite{Petersson19}, and the theory over an
+arbitrary commutative base ring is in \cite{GPR}. We do not use ``Albert
+algebra'' for an arbitrary
+$27$-dimensional Jordan cubic; dimension alone is not a recognition criterion,
+and \Cref{thm:dichotomy} shows that a second
+$27$-dimensional cubic Jordan algebra sits beside it.
+\end{definition}
+
+The next definition is modelled on the $3\times3$ matrices with the determinant $N(x)$ and
+the adjugate $x^{\#}$, the matrix with $xx^{\#}=N(x)I$. For $x=\mathrm{diag}(a,b,c)$ these
+are $N(x)=abc$ and $x^{\#}=\mathrm{diag}(bc,ca,ab)$. If we take the adjugate twice, we get
+$abc\cdot x$. The quadratic trace of $x$ is $S(x)=ab+bc+ca$. We write $N(x;y)$ for the
+derivative of $N$ at $x$ in the direction $y$, and $S(x,y)=S(x+y)-S(x)-S(y)$. An identity is
+\emph{strict} if it also holds after every extension of scalars.
+
+\begin{definition}[Cubic norm data]\label{def:cubic}
+A \emph{cubic norm structure} on $J$ is a quadruple $(J,N,\#,e)$ with $N$ a
+cubic form, $\#$ a quadratic adjoint, and $e$ a basepoint with $N(e)=1$,
+subject to the strict identities
+\[
+  e\times x=T(x)e-x,\qquad N(x;y)=T(x^{\#},y),\qquad (x^{\#})^{\#}=N(x)x,
+\]
+where $x\times y=(x+y)^{\#}-x^{\#}-y^{\#}$, the linear trace is
+$T(x)=N(e;x)$, the quadratic trace is $S$, and the bilinear trace is
+$T(x,y)=T(x)T(y)-S(x,y)$. We write $\Tr$ for the linear trace when the
+symbol $T$ is already carrying the bilinear form. Springer's construction
+\cite{Springer62,McC69} produces from such data the Jordan product
+\begin{equation}\label{eq:springer}
+  x\circ y=\tfrac12\bigl(x\times y+\Tr(x)\,y+\Tr(y)\,x-S(x,y)\,e\bigr),
+\end{equation}
+and every element satisfies the cubic Cayley--Hamilton relation
+$x^3-\Tr(x)x^2+S(x)x-N(x)e=0$.
+\end{definition}
+
+A Jordan algebra that comes from a cubic norm structure in this way is called a \emph{cubic Jordan
+algebra}. We also write $\Tr$ for the ordinary trace of a linear operator. It is always clear from the
+formula which of the two is meant. \Cref{rem:tracewarning} shows the one
+place where confusing them would spoil a proof.
+
+\begin{remark}[Notation for the two branches]
+$\Jspin(W,q)=k1\oplus W$ denotes the Jordan algebra of a nondegenerate
+quadratic form $q$ on $W$, a \emph{spin factor}. For $u,v\in W$ the product is
+$u\circ v=q(u,v)1$, so
+\[
+  (a1+u)\circ(b1+v)=\bigl(ab+q(u,v)\bigr)1+av+bu .
+\]
+The dimension is $1+\dim W$, and for $\dim W\ge2$ the algebra is simple of degree $2$. We
+write $\Jspin(m)$ when $\dim W=m$ and $q$ is understood. So $k\oplus\Jspin(25)$ has
+dimension $1+1+25=27$.
+\end{remark}
+
+\section{Eiconal algebras}
+\label{sec:eiconal}
+
+The example to keep in mind is the one from the introduction. There $V$ consists of the
+trace-zero symmetric $3\times3$ matrices, $B(x,y)=\Tr(xy)$, and $x\star y$ is the Jordan
+product with its trace part removed.
+
+\begin{definition}[Eiconal algebra]\label{def:eiconal}
+An \emph{eiconal algebra} is a triple $(V,B,\star)$ in which $B$ is a
+symmetric bilinear form on $V$ and $\star\colon V\times V\to V$ is a
+commutative bilinear product satisfying
+\begin{align}
+  B(x\star y,z)&=B(x,y\star z), \tag{M}\label{eq:M}\\
+  x\star(x\star x)&=\tfrac16B(x,x)\,x. \tag{E}\label{eq:E}
+\end{align}
+It is \emph{nondegenerate} when $B$ is. We write
+\begin{equation}\label{eq:cubictensor}
+  c(x,y,z)=B(x\star y,z),\qquad C(x)=\tfrac13c(x,x,x)=\tfrac13B(x\star x,x).
+\end{equation}
+\end{definition}
+
+By \eqref{eq:M} and commutativity the trilinear form $c$ is totally symmetric. So $C$ is a
+cubic form with
+\begin{equation}\label{eq:gradC}
+  dC_x(y)=c(x,x,y)=B(x\star x,y),
+\end{equation}
+and $x\star x$ is the $B$-gradient of $C$. In the other direction, if $B$ is
+nondegenerate, any cubic form determines a commutative $B$-associative product by
+\eqref{eq:gradC}. So a product with \eqref{eq:M} is the same thing as a cubic form. Condition
+\eqref{eq:E} then fixes the length of its gradient (\Cref{cor:pde}).
+
+For $x\in V$ the product $x\star x$ has lost a multiple of the unit, namely
+$\tfrac13B(x,x)e$. The next theorem puts it back.
+
+\begin{theorem}{Unitization}{unitization}
+Let $(V,B,\star)$ be a nondegenerate eiconal algebra over a field with
+$6\in k^\times$. On $J=ke\oplus V$ define
+\begin{equation}\label{eq:product}
+  (ae+x)\circ(be+y)=\Bigl(ab+\tfrac13B(x,y)\Bigr)e+ay+bx+x\star y.
+\end{equation}
+Then $J$ is a unital cubic Jordan algebra with identity $e$, generic norm,
+bilinear trace and adjoint
+\begin{align}
+  N(ae+x)&=a^3-\tfrac{a}{2}B(x,x)+C(x),\label{eq:norm}\\
+  T(ae+x,be+y)&=3ab+B(x,y),\label{eq:tracebil}\\
+  (ae+x)^{\#}&=\Bigl(a^2-\tfrac16B(x,x)\Bigr)e+x\star x-ax.\label{eq:sharp}
+\end{align}
+Conversely, if $J$ is a cubic Jordan algebra with nondegenerate bilinear trace
+form $T$, then $V=\ker\Tr$ with $B=T|_V$ and
+\begin{equation}\label{eq:tracelessprod}
+  x\star y=x\circ y-\tfrac13B(x,y)e
+\end{equation}
+is a nondegenerate eiconal algebra, and the two assignments are mutually
+inverse.
+\end{theorem}
+
+\begin{proof}
+\step{the sharp map is the one induced by the norm}
+Set $z=ae+x$ and $w=be+y$, and write $s=B(x,x)$, $q=x\star x$ and $c=C(x)$.
+Differentiating \eqref{eq:norm} and using \eqref{eq:gradC},
+\[
+  dN_z(w)=\Bigl(3a^2-\tfrac12s\Bigr)b-aB(x,y)+B(q,y).
+\]
+On the other side, with $z^{\#}=Ae+u$ as in \eqref{eq:sharp},
+$A=a^2-\tfrac16s$ and $u=q-ax$, formula \eqref{eq:tracebil} gives
+$T(z^{\#},w)=3Ab+B(u,y)=\bigl(3a^2-\tfrac12s\bigr)b+B(q,y)-aB(x,y)$. Hence
+$T(z^{\#},w)=dN_z(w)$, which is the defining relation of the adjoint.
+
+\step{the adjoint identity}
+Identity \eqref{eq:E} says $x\star q=(s/6)x$, so by \eqref{eq:M}
+\begin{equation}\label{eq:qq}
+  B(q,q)=B(x\star x,q)=B(x,x\star q)=\tfrac{s^2}{6}.
+\end{equation}
+Linearizing \eqref{eq:E} in a direction $h$ gives
+\begin{equation}\label{eq:linE}
+  h\star(x\star x)+2\,x\star(x\star h)=\tfrac13B(x,h)\,x+\tfrac16s\,h,
+\end{equation}
+and taking $h=q$, using $x\star q=(s/6)x$ and $B(x,q)=3c$,
+\begin{equation}\label{eq:qsq}
+  q\star q=c\,x-\tfrac{s}{6}\,q.
+\end{equation}
+Now $B(u,u)=B(q,q)-2aB(q,x)+a^2s=\tfrac{s^2}{6}-6ac+a^2s$ by \eqref{eq:qq},
+so the scalar component of $z^{\#\#}$ is
+\[
+  A^2-\tfrac16B(u,u)
+  =\Bigl(a^2-\tfrac s6\Bigr)^{\!2}-\tfrac16\Bigl(\tfrac{s^2}{6}-6ac+a^2s\Bigr)
+  =a^4-\tfrac12a^2s+ac
+  =a\,N(z).
+\]
+For the vector component, \eqref{eq:qsq} and $x\star q=(s/6)x$ give
+$u\star u=q\star q-2a(x\star q)+a^2q
+ =\bigl(c-\tfrac{as}{3}\bigr)x+\bigl(a^2-\tfrac s6\bigr)q$, so that
+\[
+  u\star u-Au=\Bigl(c-\tfrac{as}{3}+aA\Bigr)x
+  =\Bigl(a^3-\tfrac a2s+c\Bigr)x=N(z)\,x.
+\]
+Together these read $z^{\#\#}=N(z)z$.
+
+\step{the product is Springer's}
+From \eqref{eq:norm}, $\Tr(ae+x)=3a$ and $S(ae+x)=3a^2-\tfrac12B(x,x)$, so
+$S(z,w)=6ab-B(x,y)$ and
+$\Tr(z)\Tr(w)-S(z,w)=3ab+B(x,y)=T(z,w)$, confirming \eqref{eq:tracebil}. The
+cross product is
+\[
+  z\times w=\Bigl(2ab-\tfrac13B(x,y)\Bigr)e+2\,x\star y-ay-bx,
+\]
+and substituting into \eqref{eq:springer} returns \eqref{eq:product} exactly.
+Springer's theorem now says that this product is Jordan and that the cubic
+Cayley--Hamilton identity holds.
+
+\step{the converse}
+Let $J$ be a cubic Jordan algebra with $T$ nondegenerate, and put $V=\ker\Tr$ and
+$B=T|_V$. Since $\Tr(x\circ y)=T(x,y)$ and $\Tr(e)=3$, the product
+\eqref{eq:tracelessprod} takes its values in $V$. The form $B$ is nondegenerate on $V$
+because $T$ is and $T(e,e)=3\neq0$. For $x,y,z\in V$ we have $T(e,z)=0$. So the
+associativity of the trace form gives
+$B(x\star y,z)=T(x\circ y,z)=T(x,y\circ z)=B(x,y\star z)$, which is \eqref{eq:M}.
+
+For $x\in V$ we have $\Tr(x)=0$ and
+$S(x)=-\tfrac12B(x,x)$, so the Cayley--Hamilton relation is
+$x^3-\tfrac12B(x,x)x-N(x)e=0$. Now insert
+$x^2=\tfrac13B(x,x)e+x\star x$ and
+$x^3=\tfrac13B(x,x)x+\tfrac13B(x,x\star x)e+x\star(x\star x)$ and compare the
+components in $V$ and in $ke$. This gives $x\star(x\star x)=\tfrac16B(x,x)x$, which is
+\eqref{eq:E}, and $N(x)=\tfrac13B(x\star x,x)$, the cubic form of
+\eqref{eq:cubictensor}. The two procedures are inverse by construction.
+\end{proof}
+
+\begin{corollary}[Polarized eiconal identity]\label{cor:polarized}
+In any eiconal algebra,
+\begin{equation}\label{eq:polarized}
+  x\star(y\star z)+y\star(z\star x)+z\star(x\star y)
+  =\tfrac16\bigl(B(x,y)z+B(y,z)x+B(z,x)y\bigr).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Both sides of \eqref{eq:E} are cubic in $x$. Substitute $x\mapsto t_1x+t_2y+t_3z$ and compare
+the coefficients of $t_1t_2t_3$. Since $\star$ is commutative and $B$ is symmetric, this gives
+twice each side of \eqref{eq:polarized}.
+\end{proof}
+
+\Cref{sec:ledger} works with \eqref{eq:polarized} and not with \eqref{eq:E}. The polarized
+identity is linear in each of $x,y,z$, so we can put the vectors of two dual bases in two of the
+places and sum.
+
+\begin{corollary}[Eiconal form]\label{cor:pde}
+Let $B$ be nondegenerate and let $\nabla_B$ denote the $B$-gradient. If
+$(V,B,\star)$ is eiconal then $\nabla_BC(x)=x\star x$ and
+\begin{equation}\label{eq:pde}
+  B\bigl(\nabla_BC(x),\nabla_BC(x)\bigr)=\tfrac16B(x,x)^2.
+\end{equation}
+Conversely, if $C$ is a cubic form satisfying \eqref{eq:pde} and $\star$ is
+defined from $C$ by \eqref{eq:gradC}, then $(V,B,\star)$ is eiconal.
+\end{corollary}
+
+\begin{proof}
+The forward direction is \eqref{eq:qq}. In the other direction, the form $c(x,y,z)$ that we get
+by polarizing \eqref{eq:gradC} is a scalar multiple of the full polarization of
+$C$. So it is totally symmetric, which is \eqref{eq:M}. Now differentiate
+\eqref{eq:pde} in a direction $h$. This gives $4B(q,x\star h)=\tfrac{2s}{3}B(x,h)$,
+that is $B(x\star q-(s/6)x,h)=0$ for all $h$. Since $B$ is nondegenerate, \eqref{eq:E}
+follows.
+\end{proof}
+
+\needspace{13\baselineskip}
+\begin{schemfigure}
+\centering
+\begin{tikzcd}[column sep=4.2em, row sep=3.0em]
+  (V,B,\star)
+    \arrow[r, shift left=1.1ex, "{\text{unitize } \eqref{eq:product}}"]
+    \arrow[d, "C"']
+  & (J,N,e)
+    \arrow[l, shift left=1.1ex, "{\ker\Tr,\ \eqref{eq:tracelessprod}}"]
+    \arrow[d, "N"] \\
+  \Sym^3V^{*}
+  & \Sym^3J^{*} \arrow[l, "{\text{restrict to }V}"]
+\end{tikzcd}
+\end{schemfigure}
+\schemcap{FIG.\ 1}{To the right we add a unit to an eiconal algebra, and to the left we take the
+trace-zero part of a cubic Jordan algebra. The two operations are mutually inverse. The square
+commutes: the generic norm restricted to $\ker\Tr$ is exactly the eiconal cubic $C$. So for
+$\dim V=26$ nothing is lost when we pass to $V$. The missing $27$th coordinate comes back by
+\eqref{eq:norm}.}
+
+\section{Degree three}
+\label{sec:degree}
+
+The \emph{generic degree} of a Jordan algebra is the smallest degree of a polynomial equation that a
+general element satisfies. A $3\times3$ matrix satisfies an equation of degree three, by
+Cayley--Hamilton. An element $z=a1+u$ of a spin factor already satisfies one of degree two,
+$z^2-2az+(a^2-q(u,u))1=0$.
+
+Before we can use a classification, we have to show that $J$ has generic degree
+exactly three. \Cref{thm:unitization} does not give this. Springer's construction shows only
+that the degree is at most three, and there is a $27$-dimensional Jordan algebra of degree
+\emph{two}, namely $\Jspin(26)$. If it could occur here, it would be a further case in
+\Cref{sec:dichotomy}. It cannot. In an algebra of degree two, $x\star x$ is a multiple of $x$
+for every $x\in V$. Then \eqref{eq:E} makes $B(x,x)$ a multiple of the square of a linear form,
+which has rank at most one. But $B$ is nondegenerate, so its rank is $\dim V$.
+
+\begin{lemma}[Degree exactly three]\label{lem:degree}
+Let $(V,B,\star)$ be a nondegenerate eiconal algebra with $\dim V\ge2$. Then
+$J=ke\oplus V$ has generic degree exactly $3$; consequently $N$, $\Tr$, $S$
+and $T$ of \Cref{thm:unitization} are the generic norm, trace, quadratic
+trace and trace form of $J$.
+\end{lemma}
+
+\begin{proof}
+The cubic Cayley--Hamilton identity of \Cref{thm:unitization} bounds the
+generic degree above by $3$. Suppose it were at most $2$. Then there are a
+linear form $\tau$ and a quadratic form $\nu$ on $J$ with
+$z^2-\tau(z)z+\nu(z)e=0$ identically. For $z=x\in V$ we have
+$x^2=\tfrac13B(x,x)e+x\star x$, and $V\cap ke=0$, so comparing the components
+in $V$ and in $ke$ separately gives
+\[
+  x\star x=\tau(x)\,x, \qquad \nu(x)=-\tfrac13B(x,x).
+\]
+Substituting the first relation into \eqref{eq:E},
+\[
+  \tau(x)^2x=x\star(x\star x)=\tfrac16B(x,x)\,x,
+\]
+so $\tau(x)^2=\tfrac16B(x,x)$ for every $x\neq0$, hence identically. But
+$\tau^2$ is a quadratic form of rank at most $1$, while $B$ is nondegenerate
+of rank $\dim V\ge2$. This is a contradiction, so the generic degree is $3$.
+
+Since the generic degree is $3$, the generic minimal polynomial of a generic
+element is the cubic $t^3-\Tr(z)t^2+S(z)t-N(z)$, whose coefficients are
+therefore the generic invariants of the algebra.
+\end{proof}
+
+\begin{remark}
+The hypothesis $\dim V\ge2$ is needed. For $\dim V=1$ write
+$V=kv$ with $B(v,v)=s$ and $v\star v=\mu v$. Then \eqref{eq:E} forces
+$\mu^2=s/6$, and $J=ke\oplus kv$ is a two-dimensional algebra of degree $2$. For example,
+with $s=6$ and $\mu=1$ the norm $N=a^3-3ab^2+2b^3=(a-b)^2(a+2b)$ has a repeated
+factor and $J\cong k\times k$. Here $x\star x=\tau(x)x$ holds for every $x$, which the proof
+excludes for $\dim V\ge2$.
+\end{remark}
+
+A Jordan algebra is \emph{semisimple} if it is a direct sum of simple algebras, and
+\emph{separable} if it stays semisimple after every extension of scalars. A nondegenerate trace
+form gives both.
+
+\begin{proposition}{Separability}{semisimple}
+Under the hypotheses of \Cref{lem:degree}, $J$ is separable, hence semisimple,
+and remains so under every scalar extension.
+\end{proposition}
+
+\begin{proof}
+By \Cref{lem:degree} the form $T$ of \eqref{eq:tracebil} is the generic trace
+form. It is nondegenerate, since $B$ is and $3\in k^\times$. A cubic Jordan
+algebra with nondegenerate generic trace form is separable, and in
+characteristic zero separable is equivalent to semisimple
+\cite[\S5]{SV00}, \cite[Ch.~V]{Jacobson68}. Separability is stable under base
+change.
+\end{proof}
+
+\section{The Albert-or-spin dichotomy}
+\label{sec:dichotomy}
+
+The degree of a direct sum is the sum of the degrees. So a semisimple algebra of degree three is
+simple, or a sum of two simple algebras of degrees one and two, or a sum of three of
+degree one. Over an algebraically closed field the dimension $27$ decides. The simple
+algebras of degree three have dimension $6$, $9$, $15$ or $27$, so in the first case we have the
+Albert algebra. In the second case the spin factor has dimension $26$, and the algebra is
+$k\oplus\Jspin(25)$. The third case does not occur, because there the dimension is $3$.
+
+\begin{theorem}{Dichotomy}{dichotomy}
+Let $k$ have characteristic zero and let $(V,B,\star)$ be a nondegenerate
+eiconal algebra with $\dim V=26$. Then $J=ke\oplus V$ is either
+\begin{esitemize}
+  \item an Albert algebra over $k$, or
+  \item $k\oplus\Jspin(W,q)$ for a nondegenerate $25$-dimensional quadratic
+        space $(W,q)$ over $k$,
+\end{esitemize}
+and these are mutually exclusive. Both cases occur.
+\end{theorem}
+
+\begin{proof}
+\step{reduce to the algebraic closure}
+By \Cref{lem:degree} and \Cref{prop:semisimple}, $J$ is semisimple of
+dimension $27$ and generic degree $3$, and so is $\bar J=J\otimes_k\bar k$.
+Write $\bar J=\bigoplus_i\bar J_i$ as a sum of simple ideals; the generic
+degree is the sum of the degrees of the $\bar J_i$, so those degrees sum
+to~$3$.
+
+\step{enumerate over the algebraic closure}
+Over $\bar k$ the simple Jordan algebras of degree $1$, $2$ and $3$ are,
+respectively, $\bar k$; the algebras $\Jspin(W,q)$ of a nondegenerate
+quadratic form with $\dim W\ge2$, of dimension $1+\dim W$; and the algebras
+$H_3(A)$ for a split composition algebra $A$ of dimension $1,2,4,8$, of
+dimension $6,9,15,27$
+\cite[\S5]{SV00}, \cite[Ch.~V]{Jacobson68}. (The formally real case goes back
+to \cite{JvNW34}; \cite{Springer73} develops the theory through algebraic
+groups.) A degree partition $3=3$ gives a
+simple $\bar J$, and dimension $27$ selects the split Albert algebra. A
+partition $3=1+2$ gives $\bar J\cong\bar k\oplus\Jspin(W,q)$ of dimension
+$2+\dim W$, so $\dim W=25$. A partition $3=1+1+1$ gives dimension $3\neq27$.
+There is no other partition.
+
+\step{descend}
+In the first case $\bar J$ is the split Albert algebra, so $J$ is a $k$-form
+of it, that is an Albert algebra. In the second case the decomposition of
+$\bar J$ into minimal ideals is canonical, so the absolute Galois group
+permutes the two ideals. Their dimensions $1$ and $26$ differ, so each is
+Galois-stable and hence defined over $k$. Thus $J=J_1\oplus J_2$ over $k$ with
+$\dim J_1=1$ and $\dim J_2=26$. A one-dimensional unital Jordan algebra is
+$k$. The algebra $J_2$ is simple of degree $2$ and dimension $26>3$, hence
+$J_2\cong\Jspin(W,q)$ for a nondegenerate $25$-dimensional quadratic space
+over $k$.
+
+\step{exclusivity and occurrence}
+An Albert algebra is simple; $k\oplus\Jspin(25)$ is not. That both cases occur
+is \Cref{ex:branches}.
+\end{proof}
+
+\begin{example}[Both branches are realized]\label{ex:branches}
+Take $k=\mathbb{Q}$. For the first branch let $J=H_3(\Oct)$ with $\Oct$ the
+rational octonion algebra of the definite norm; for the second let
+$J=\mathbb{Q}\oplus\Jspin(25)$ with $q$ the standard sum of $25$ squares. In
+both cases $T$ is nondegenerate, so by \Cref{thm:unitization} each yields a
+nondegenerate eiconal algebra on its $26$-dimensional trace-zero space. On the
+spin branch the trace-zero space is $V=k\oplus W$ with
+\begin{equation}\label{eq:spinmodel}
+  B\bigl((a,u),(b,v)\bigr)=6ab+2q(u,v),
+  \qquad
+  (a,u)\star(b,v)=\Bigl(-ab+\tfrac13q(u,v),\;av+bu\Bigr),
+\end{equation}
+and one checks directly that \eqref{eq:M} and \eqref{eq:E} hold. For example, $x=(1,0)$ has
+$x\star x=(-1,0)$, so $x\star(x\star x)=(1,0)=x$, and $\tfrac16B(x,x)=1$. Both models
+were verified in exact rational arithmetic; see \Cref{sec:verify}.
+\end{example}
+
+\begin{remark}[What the cubic axioms cannot see]\label{rem:hostile}
+The spin branch shows how little the cubic axioms fix. It is
+$27$-dimensional, of degree $3$, satisfies every cubic-norm axiom and the
+Jordan identity, and splits as $1+26$. Over $\mathbb{R}$ in the definite case it
+is formally real, with trace form isometric to the compact Albert trace form.
+Consequently \emph{the cubic-norm axioms together with dimension, degree, and
+the real trace form do not characterize the Albert algebra.} An identification
+that rests on those alone is not established. But the dichotomy says that the spin branch is the
+only other possibility, so a single invariant that separates the two is enough.
+\end{remark}
+
+\section{Recognition}
+\label{sec:recognition}
+
+By the dichotomy, a property that holds on the Albert branch and fails on the spin branch
+recognizes the Albert algebra. The next theorem lists six such properties.
+
+A \emph{derivation} of $J$ is a linear map $D$ with $D(x\circ y)=Dx\circ y+x\circ Dy$. The
+derivations form the Lie algebra $\Der(J)$ of the automorphism group $\Aut(J)$. In (e) the
+space $(\Sym^2V^{*})^{\Der(J)}$ consists of the quadratic forms on $V$ that $\Der(J)$ leaves
+invariant.
+
+An \emph{idempotent} is an element $p$ with $p\circ p=p$. It is \emph{primitive} if $p\neq0$ and
+$p$ is not the sum of two nonzero idempotents whose product is zero. Multiplication by $p$ has only
+the eigenvalues $1$, $\tfrac12$ and $0$, and the dimensions of the three eigenspaces are the
+\emph{Peirce dimensions}, or the Peirce profile, of $p$. Let $p$ be the symmetric
+$3\times3$ matrix with a single $1$ in the upper left corner. The eigenvalue $1$ belongs to that
+corner, $\tfrac12$ to the rest of the first row, and $0$ to the lower $2\times2$ block, so the
+profile is $(1,2,3)$. Over the octonions each off-diagonal place holds eight coordinates, and
+it is $(1,16,10)$.
+
+\begin{theorem}{Six ways to recognize the Albert algebra}{recognition}
+Let $(V,B,\star)$ be a nondegenerate eiconal algebra with $\dim V=26$ over a
+field of characteristic zero, and let $J=ke\oplus V$. The following are
+equivalent, and each fails on the branch $k\oplus\Jspin(25)$ with the value
+recorded in \Cref{tab:ledger}.
+\begin{esenumerate}
+  \item[(a)] $J$ is an Albert algebra.
+  \item[(b)] $J$ is simple.
+  \item[(c)] $J$ is exceptional, that is, not special.
+  \item[(d)] $\dim\Der(J)=52$.
+  \item[(e)] $\dim\bigl(\Sym^2V^{*}\bigr)^{\Der(J)}=1$.
+  \item[(f)] After scalar extension to a splitting field, some primitive
+             idempotent of $J$ has Peirce dimensions $(1,16,10)$.
+  \item[(g)] $\Tr L_x=0$ for every $x\in V$, where $L_x$ is multiplication by
+             $x$ in $(V,\star)$.
+\end{esenumerate}
+\end{theorem}
+
+\begin{proof}
+By \Cref{thm:dichotomy} it suffices to evaluate each item on the two branches.
+
+\claim{(b)} An Albert algebra is simple by definition; $k\oplus\Jspin(25)$ is
+a direct sum of two nonzero ideals.
+
+\claim{(c)} Albert algebras are exceptional \cite{Albert34}, \cite{Jacobson68}.
+A Jordan algebra of a quadratic
+form is special, because it is a subspace of the Clifford algebra of $q$ closed under
+the symmetrized product. A direct sum of special algebras is special. So
+$k\oplus\Jspin(25)$ is special.
+
+\claim{(d)} For an Albert algebra $\Aut(J)$ is a simple group of type $F_4$,
+so $\Der(J)$ is a form of $\ff$ and $\dim\Der(J)=52$
+\cite{Chevalley-Schafer50}, \cite[\S7]{SV00}. Scalar extension does not change this
+dimension, so it holds for division Albert algebras too.
+
+Now let $J=J_1\oplus J_2$ be a direct sum of unital ideals, and let $e_1$ be the unit of $J_1$.
+Any derivation $D$ satisfies
+$D(e_1)=2e_1\circ D(e_1)$, so $D(e_1)$ lies in the Peirce $\tfrac12$-space of $e_1$. This
+space is zero for a direct sum. Hence $D(e_1)=0$, and $D$ preserves each ideal. Therefore
+$\Der(k\oplus\Jspin(W,q))=\Der(\Jspin(W,q))\cong\so(W,q)$ for $\dim W\ge3$. For
+$\dim W=25$ its dimension is $\binom{25}{2}=300$.
+
+\claim{(e)} On the Albert branch $V$ is the minimal $26$-dimensional
+$\ff$-module, and $\Sym^2V\cong1\oplus26\oplus324$ contains one trivial
+summand (\Cref{sec:modules}). On the spin branch $V\cong1\oplus25$ as an
+$\so_{25}$-module, so $\Sym^2V\cong2\cdot1\oplus25\oplus324$ contains two.
+
+\claim{(f)} In a split Albert algebra a primitive idempotent has Peirce
+dimensions $(1,16,10)$ \cite[\S5.2--5.5]{SV00}. In $k\oplus\Jspin(25)$ there are only two
+kinds of primitive idempotents: the unit of the summand $k$, with profile
+$(1,0,26)$, and the primitive idempotents of the spin factor, with profile
+$(1,24,2)$. We need the splitting field, for example $\bar k$, because an Albert
+division algebra has no proper idempotents at all. Over a splitting field the
+profile is intrinsic.
+
+\claim{(g)} On the Albert branch $x\mapsto\Tr L_x$ is a $\Der(J)$-invariant
+linear form on $V$. After extension of scalars to $\bar k$, $V$ is the
+nontrivial irreducible $26$, so the form is zero. On the spin branch take the model
+\eqref{eq:spinmodel}. The operator $L_{(a,u)}$ has the diagonal entry $-a$ on $k$ and $a$ in
+each of the $25$ directions of $W$, so $\Tr L_{(a,u)}=-a+25a=24a$.
+\end{proof}
+
+\begin{remark}\label{rem:glennie}
+Item (c) can be tested with a formula. There are polynomial identities, called $s$-identities,
+that hold in all special Jordan algebras but not in all Jordan algebras. Glennie's $G_8$ is
+one of them \cite{Glennie66}. If an $s$-identity has a nonzero value on $J$, then $J$ is not
+special, and by the dichotomy it is Albert. The test by $G_8$ always decides: $J$ is Albert if
+and only if $G_8$ has a nonzero value on $J$. It remains to find one nonzero value on
+$H_3(\Oct)$. Put
+\[
+  \{x,y,z\}=2\bigl((x\circ y)\circ z+(z\circ y)\circ x-(x\circ z)\circ y\bigr),
+  \quad
+  H(x,y,z)=\{U_xU_yz,\,z,\,2x\circ y\}-U_xU_yU_z(2x\circ y)
+\]
+and $G_8(x,y,z)=H(x,y,z)-H(y,x,z)$. If $x\circ y=\tfrac12(xy+yx)$ in an
+associative algebra, then $\{x,y,z\}=xyz+zyx$, $U_xz=xzx$ and
+$H(x,y,z)=xyzyxzxy+yxzxyzyx$, so $G_8=0$. For $\Oct$ take the product
+$(a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c)$ on pairs of quaternions, with the
+quaternion units $\mathbf i,\mathbf j$ and with $\ell=(0,1)$. Let
+$a[ij]\in H_3(\Oct)$ have the entry $a$ in the place $(i,j)$, $\bar a$ in the
+place $(j,i)$ and zeros elsewhere. Then $2a[ij]\circ b[jl]=(ab)[il]$ for
+different $i,j,l$, and $a[ij]\circ b[ij]=(a|b)(E_{ii}+E_{jj})$, where $(a|b)$ is the
+bilinear form with $(a|a)1=a\bar a$. For
+\[
+  x=\ell[12],\qquad y=\mathbf i[12]+\mathbf j[31],\qquad z=\mathbf j[23]+1[31]
+\]
+and $p=2x\circ y=-(\mathbf j\ell)[23]$ these rules give
+\begin{align*}
+  U_yz&=(\mathbf i\mathbf j)[12]-1[31], &
+  U_xU_yz&=-(\mathbf i\mathbf j)[12], &
+  \{U_xU_yz,z,p\}&=-((\mathbf i\mathbf j)\ell)[12],\\
+  U_zp&=(\mathbf j\ell)[23]-\ell[31], &
+  U_yU_zp&=\ell[31]-((\mathbf i\mathbf j)\ell)[12], &
+  U_xU_yU_zp&=((\mathbf i\mathbf j)\ell)[12],
+\end{align*}
+and $U_xz=U_xU_zp=0$, so $G_8(x,y,z)=-2((\mathbf i\mathbf j)\ell)[12]\neq0$. Now
+let $J$ be any Albert algebra. Then $J\otimes\bar k\cong H_3(\Oct)$, so the
+coordinates of $G_8$ in a basis of $J$ are polynomials over $k$ that are not all
+zero, and since $k$ is infinite they do not all vanish on $J$.
+\end{remark}
+
+\section{The defect map recovers all derivations}
+\label{sec:defect}
+
+An element $A$ of $\so(V,B)$ is the velocity of a rotation of $V$. The defect of $A$ measures
+how fast this rotation changes the cubic form $C$.
+
+In the example of the symmetric $3\times3$ matrices $C(x)=\tfrac13\Tr(x^3)$, which for trace zero
+is the determinant. If we rotate the coordinates of $\mathbb{R}^3$, the determinant does not
+change, and the defect is zero. Now take only the diagonal matrices of trace zero. They form a
+plane, and on it $C(x)=x_1x_2x_3$. If we rotate this plane and leave the off-diagonal entries
+alone, $C$ changes, because it is not constant on circles. So this rotation has a nonzero defect.
+
+\begin{definition}[Cubic defect]\label{def:defect}
+For $A\in\so(V,B)$ define $D_cA\in\Sym^3V^{*}$ by
+\begin{equation}\label{eq:defect}
+  (D_cA)(x,y,z)=c(Ax,y,z)+c(x,Ay,z)+c(x,y,Az).
+\end{equation}
+Thus $-D_cA$ is the natural infinitesimal action of $A$ on the tensor $c$, and
+$D_c$ measures the failure of $A$ to preserve $c$.
+\end{definition}
+
+\begin{theorem}{Defect kernel}{defectkernel}
+Let $(V,B,\star)$ be a nondegenerate eiconal algebra with $\dim V\ge2$, and
+$J=ke\oplus V$. Restriction to $V$ is an isomorphism
+\[
+  \Der(J)\;\xrightarrow{\ \sim\ }\;\ker D_c .
+\]
+\end{theorem}
+
+\begin{proof}
+\step{the kernel consists of skew derivations of $\star$}
+Since $A$ is $B$-skew, $c(x,y,Az)=B(x\star y,Az)=-B\bigl(A(x\star y),z\bigr)$,
+so
+\begin{equation}\label{eq:defectrewrite}
+  (D_cA)(x,y,z)=B\bigl(Ax\star y+x\star Ay-A(x\star y),\,z\bigr).
+\end{equation}
+As $B$ is nondegenerate, $D_cA=0$ if and only if
+\begin{equation}\label{eq:skewder}
+  A(x\star y)=Ax\star y+x\star Ay \qquad\text{for all }x,y\in V.
+\end{equation}
+
+\step{such an $A$ extends to a derivation of $J$}
+Extend $A$ to $J$ by $A(e)=0$. For $z=ae+x$ and $w=be+y$, formula
+\eqref{eq:product} gives
+\[
+  Az\circ w+z\circ Aw
+  =\tfrac13\bigl(B(Ax,y)+B(x,Ay)\bigr)e+bAx+aAy+Ax\star y+x\star Ay .
+\]
+The $e$-component is zero because $A$ is skew. By \eqref{eq:skewder} the rest is
+$A(z\circ w)=aAy+bAx+A(x\star y)$.
+
+\step{every derivation of $J$ restricts to $V$}
+Let $D\in\Der(J)$. From $e\circ e=e$ and $e\circ u=u$ we get
+$D(e)=2\,e\circ D(e)=2D(e)$, so $D(e)=0$. Over the ring of dual numbers
+$k[\varepsilon]/(\varepsilon^2)$ the map $g=I+\varepsilon D$ is invertible with
+inverse $I-\varepsilon D$, and
+\[
+  g(z)\circ g(w)=z\circ w+\varepsilon\,(Dz\circ w+z\circ Dw)=g(z\circ w),
+\]
+so $g$ is an automorphism of $J\otimes_kk[\varepsilon]$. By
+\Cref{lem:degree} the generic minimal polynomial of $J$ is the cubic
+$t^3-\Tr(z)t^2+S(z)t-N(z)$, whose coefficients are determined by the algebra
+structure alone and are stable under base change; an automorphism therefore
+preserves them. Expanding $\Tr(gz)=\Tr(z)$ and $T(gz,gw)=T(z,w)$ and reading
+off the coefficient of $\varepsilon$,
+\begin{equation}\label{eq:derinvariance}
+  \Tr(Dz)=0,\qquad T(Dz,w)+T(z,Dw)=0 .
+\end{equation}
+The first says $D(V)\subseteq V$; the second says $D|_V$ is $B$-skew.
+
+\step{the restriction lands in the kernel}
+$D$ preserves $\circ$ and fixes $e$. By the previous step it maps $V=\ker\Tr$ to itself and is
+$B$-skew there. So if we apply $D$ to
+$x\star y=x\circ y-\tfrac13B(x,y)e$, we get
+$D(x\star y)=Dx\star y+x\star Dy$, which is \eqref{eq:skewder}. Restriction is
+injective because $D(e)=0$, and the second step shows that it is surjective.
+\end{proof}
+
+\begin{remark}[A trace that is not the trace]\label{rem:tracewarning}
+There seems to be a shorter proof of the third step. A derivation
+satisfies $\Tr L_{Dz}=\Tr[D,L_z]=0$, so it preserves the kernel of the regular trace
+$z\mapsto\Tr L_z$. If the regular trace were proportional to the generic trace, $D$ would
+preserve $\ker\Tr$. But \emph{it is not}. On
+$k\oplus\Jspin(25)$ we have $\Tr L_{(z_1,z_2)}=z_1+13\,\Tr_{\rm
+spin}(z_2)$ and $\Tr(z)=z_1+\Tr_{\rm spin}(z_2)$. On each simple summand the two agree up to a
+scalar, but the scalars are \emph{different}, $1$ and $13$, so the two traces are
+not proportional on the sum. In some simple algebras they are proportional, but this
+does not carry over to direct sums. The argument with dual numbers avoids the problem. It is also
+algebraic, so it does not need
+$k=\mathbb{R}$ or $\mathbb{C}$.
+\end{remark}
+
+\begin{corollary}[Central constructor]\label{cor:central}
+Let $\dim V=26$, let $(V,B,\star)$ be a nondegenerate eiconal algebra over a
+field of characteristic zero, and suppose $\dim\ker D_c=52$. Then
+$J=ke\oplus V$ is an Albert algebra. If instead $\dim\ker D_c=300$, then
+$J\cong k\oplus\Jspin(25)$; no other value occurs.
+\end{corollary}
+
+\begin{proof}
+Combine \Cref{thm:defectkernel} with \Cref{thm:recognition}(d) and
+\Cref{thm:dichotomy}.
+\end{proof}
+
+\Cref{cor:central} does not ask that $\ker D_c$ acts irreducibly. The eiconal
+identities already give a nondegenerate cubic Jordan algebra, and the dichotomy leaves only the
+two branches. So it is enough to know whether the kernel has dimension $52$ or $300$.
+
+\section{The intrinsic curvature operator}
+\label{sec:curvature}
+
+The defect map tests whether a given $A\in\so(V,B)$ is a derivation. The curvature operator
+produces derivations, one for each pair of vectors.
+
+For the symmetric $3\times3$ matrices this is easy to see. The commutator $[x,y]=xy-yx$ of two
+symmetric matrices is skew-symmetric, and $z\mapsto\tfrac14[[x,y],z]$ is a derivation. We can write
+it with the product $\star$ alone. It is
+$x\star(y\star z)-y\star(x\star z)+\tfrac13\bigl(B(y,z)x-B(x,z)y\bigr)$, where the last term makes
+up for the trace parts that $\star$ has removed. We use this formula in general. It has the
+symmetries of the curvature tensor of a Riemannian metric, which gives the operator its name.
+
+Write $L_x(z)=x\star z$ for the multiplication operator of the eiconal
+algebra, and identify $\Lambda^2V$ with $\so(V,B)$ by
+\begin{equation}\label{eq:wedge}
+  (x\wedge y)z=B(y,z)\,x-B(x,z)\,y .
+\end{equation}
+Under this identification the induced form on $\Lambda^2V$ is
+\begin{equation}\label{eq:lambdaform}
+  \langle x\wedge y,\;z\wedge w\rangle=B(x,z)B(y,w)-B(x,w)B(y,z)
+  =-\tfrac12\Tr\bigl((x\wedge y)(z\wedge w)\bigr),
+\end{equation}
+so that $\langle A,z\wedge w\rangle=-B(Az,w)$ for $A\in\so(V,B)$.
+
+\begin{definition}[Jordan curvature]\label{def:curvature}
+Set
+\begin{equation}\label{eq:delta}
+  \delta_{x,y}=[L_x,L_y]+\tfrac13\,x\wedge y,
+  \qquad\text{that is}\qquad
+  \delta_{x,y}z=x\star(y\star z)-y\star(x\star z)
+  +\tfrac13\bigl(B(y,z)x-B(x,z)y\bigr),
+\end{equation}
+and let $\Rstar\colon\Lambda^2V\to\so(V,B)$, $x\wedge y\mapsto\delta_{x,y}$.
+\end{definition}
+
+Over $\mathbb{R}$, with $B$ positive definite, $-\delta_{x,y}$ is the curvature tensor of a symmetric
+space, with $V$ as the tangent space at one point and $B$ as the metric there. The space is the component of the
+hypersurface $N=1$ in $J$ that contains $e$; the formula for its curvature is
+\cite[(3.2)]{Kobayashi26}. For the trace-zero symmetric $3\times3$ matrices it is
+$\mathrm{SL}_3(\mathbb{R})/\mathrm{SO}(3)$. On the Albert branch it is $E_{6(-26)}/F_4$, and its
+holonomy algebra has dimension $52$.
+
+\begin{theorem}{Jordan curvature}{curvature}
+Let $(V,B,\star)$ be a nondegenerate eiconal algebra with $\dim V\ge2$, and
+$J=ke\oplus V$. Then:
+\begin{esenumerate}
+  \item[(i)] For $X=(0,x)$ and $Y=(0,y)$ in $J$ one has
+             $[L_X,L_Y](e)=0$ and $[L_X,L_Y]|_V=\delta_{x,y}$.
+  \item[(ii)] $\Rstar$ is self-adjoint for \eqref{eq:lambdaform}, and the
+             four-tensor $R_\star(x,y,z,w)=B(\delta_{x,y}z,w)$ has the
+             symmetries of an algebraic curvature tensor, first Bianchi
+             identity included.
+  \item[(iii)] $\im\Rstar=\Der(J)=\ker D_c$.
+\end{esenumerate}
+\end{theorem}
+
+\begin{proof}
+\step{(i)}
+From \eqref{eq:product}, $L_X(be+z)=\tfrac13B(x,z)e+bx+x\star z$. Compose the two operators
+and subtract. The $e$-component of $[L_X,L_Y](be+z)$ is
+$\tfrac13\bigl(B(x,y\star z)-B(y,x\star z)\bigr)$, which is $0$ by \eqref{eq:M} and
+symmetry. In the $V$-component the terms with $b$ cancel, because $\star$ is commutative, and
+what is left is
+$\tfrac13\bigl(B(y,z)x-B(x,z)y\bigr)+x\star(y\star z)-y\star(x\star z)=\delta_{x,y}z$.
+For $b=1$ and $z=0$ this gives $[L_X,L_Y](e)=0$.
+
+\step{(ii)}
+By \eqref{eq:M},
+\begin{equation}\label{eq:Rsym}
+  B\bigl([L_x,L_y]z,w\bigr)=B(y\star z,x\star w)-B(x\star z,y\star w).
+\end{equation}
+The right side does not change if we exchange $(x,y)$ and $(z,w)$. It
+changes sign if we exchange $x$ and $y$, or $z$ and $w$.
+The wedge term $B\bigl((x\wedge y)z,w\bigr)=B(y,z)B(x,w)-B(x,z)B(y,w)$ has the
+same three symmetries. For the first Bianchi identity, take the cyclic sum over $(x,y,z)$. In
+\eqref{eq:Rsym} and in the wedge term every product then occurs twice, with opposite signs.
+Self-adjointness of $\Rstar$ is the pair
+symmetry together with $\langle A,z\wedge w\rangle=-B(Az,w)$.
+
+\step{(iii)}
+By (i), each $\delta_{x,y}$ is the restriction of an inner derivation of $J$, so
+$\im\Rstar\subseteq\Der(J)$. For the other inclusion, $J$ is semisimple by
+\Cref{prop:semisimple}. In characteristic zero every derivation of a
+finite-dimensional semisimple Jordan algebra is inner, that is, a sum of
+commutators $[L_u,L_v]$ \cite[Ch.~V]{Jacobson68}. Write $u=ae+x$ and
+$v=be+y$. Since $L_e=I$, we get $[L_u,L_v]=[L_X,L_Y]$, so every derivation
+restricts to a sum of $\delta_{x,y}$. Hence $\im\Rstar=\Der(J)$, and
+$\Der(J)=\ker D_c$ is \Cref{thm:defectkernel}.
+\end{proof}
+
+\begin{corollary}[Curvature rank selector]\label{cor:currank}
+For $\dim V=26$ over a field of characteristic zero, $J$ is an Albert algebra
+if and only if $\rank\Rstar=52$; the only other value is $300$.
+\end{corollary}
+
+So $\Der(J)$ is the kernel of $D_c$ and the image of $\Rstar$.
+\Cref{sec:ledger} shows that on each branch $D_c^{*}D_c$ and $\Rstar$ are, up to
+scalars, the two complementary orthogonal projections.
+
+\section{The two branch modules}
+\label{sec:modules}
+
+For $\dim V=26$ the space $\Lambda^2V$ has dimension $325$ on both branches. It splits in two
+different ways. On each branch there are exactly two irreducible summands
+for $\Der(J)$, and they are not isomorphic. By Schur's lemma, a self-adjoint
+$\Der(J)$-equivariant
+operator on $\Lambda^2V$ is then determined by two scalars. This section names
+the summands, and \Cref{sec:ledger} finds the scalars.
+
+A number stands for an irreducible module of that dimension.
+On the Albert branch $V$ is the minimal $26$-dimensional $\ff$-module
+$V_{\omega_4}$, and
+\begin{equation}\label{eq:f4tensor}
+  26\otimes26=1\oplus26\oplus52\oplus273\oplus324,
+  \qquad
+  \Sym^2V=1\oplus26\oplus324,
+  \qquad
+  \Lambda^2V=52\oplus273 .
+\end{equation}
+On the spin branch $V\cong1\oplus25$ as an $\so_{25}$-module, so
+\begin{equation}\label{eq:spintensor}
+  \Sym^2V=2\cdot1\oplus25\oplus324,
+  \qquad
+  \Lambda^2V=\Lambda^2(25)\oplus25=300\oplus25 .
+\end{equation}
+In both cases $\Lambda^2V$ is a sum of two inequivalent irreducibles, each with multiplicity
+one. The dimensions add up to the same number, $52+273=325=300+25$, so the dimension of
+$\Lambda^2V$ does not separate the branches. Only the way in which $\Lambda^2V$ splits does, and
+\eqref{eq:f4tensor} and \eqref{eq:spintensor} are the two ways in which it can split.
+
+\begin{proposition}{Invariant forms on $V$}{invariants}
+On the Albert branch $\dim(\Sym^2V^{*})^{\ff}=\dim(\Sym^3V^{*})^{\ff}=1$, and
+the algebra of $\ff$-invariant polynomials on $V$ is the polynomial algebra
+$k[B,C]$. On the spin branch $\dim(\Sym^2V^{*})^{\so_{25}}=2$.
+\end{proposition}
+
+\begin{proof}
+For the Albert branch, $F_4=\Aut(J)$ acts on $J$ with invariant algebra
+$k[\Tr,S,N]$ by the Chevalley restriction theorem for the Jordan algebra
+\cite[\S7]{SV00}. When we restrict to the hyperplane $V=\ker\Tr$, what is left is the
+polynomial algebra generated by $S|_V$ and $N|_V$, which are $-\tfrac12B$ and
+$C$. There are no invariant linear forms, so in degrees $2$ and $3$ the invariant spaces have
+dimension one. For the spin branch, \eqref{eq:spintensor}
+shows two trivial summands in $\Sym^2V$. Explicitly, $V=k\oplus W$
+is an orthogonal sum, and $B|_k$ and $B|_W$ are independent invariants.
+\end{proof}
+
+\begin{remark}
+This is why a $52$-dimensional Lie algebra is enough
+to reconstruct the whole algebra in \Cref{sec:constructors}. By \Cref{prop:invariants} it
+determines $B$ and
+$C$ up to a factor each, and \Cref{thm:unitization} needs nothing else.
+\end{remark}
+
+\section{The traces and the two spectral constants}
+\label{sec:ledger}
+
+We now compute $\Tr\Rstar$ and $\Tr(D_c^{*}D_c)$ for an
+arbitrary nondegenerate eiconal algebra. The method is always the same. We put the vectors of two
+dual bases in two of the places of the polarized identity
+\eqref{eq:polarized} and sum. The results depend only on the dimension and on one vector $\rho$.
+The two operators themselves satisfy a linear relation, \eqref{eq:defectidentity},
+and besides them it contains only $\rho$. At the end of the section we look at the
+case $\rho=0$ and prove a converse to \eqref{eq:defectidentity}.
+
+\begin{definition}[Metric trace vector]\label{def:rho}
+Let $(V,B,\star)$ be a nondegenerate eiconal algebra. Fix dual bases $\{e_i\}$, $\{e^i\}$ of $V$ with respect to $B$ and put
+$n=\dim V$. The \emph{metric trace vector} of $\star$ is
+\begin{equation}\label{eq:rho}
+  \rho=\sum_i e_i\star e^i,
+  \qquad\text{equivalently}\qquad
+  B(\rho,x)=\Tr L_x \ \text{ for all }x\in V .
+\end{equation}
+Set $M=\sum_iL_{e_i}L_{e^i}$, and let
+$\|c\|^2=\sum_{i,j,k}c_{ijk}c^{ijk}$ be the full contraction of the cubic
+tensor with $B^{-1}$.
+\end{definition}
+
+The two descriptions of $\rho$ in \eqref{eq:rho} agree because
+$\Tr L_x=\sum_ic(x,e_i,e^i)=B(x,\rho)$, by the total symmetry of $c$. The vector $\rho$ is
+$\Der(J)$-invariant, since $\star$ and $B$ are. For example, in the model \eqref{eq:spinmodel} of
+the spin branch $L_{(1,0)}$ has trace $-1+25=24$, and $L_{(0,u)}$ has trace $0$. Since
+$B\bigl((r,s),(1,0)\bigr)=6r$, this gives $\rho=(4,0)$.
+
+\begin{lemma}[Contraction of the polarized identity]\label{lem:contraction}
+In any nondegenerate eiconal algebra,
+\begin{equation}\label{eq:contraction}
+  L_\rho+2M=\frac{n+2}{6}\,I ,
+\end{equation}
+and consequently
+\begin{equation}\label{eq:trM}
+  \Tr M=\frac{n(n+2)}{12}-\tfrac12B(\rho,\rho).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $y=e_i$, $z=e^i$ in \eqref{eq:polarized} and sum over $i$, with $x$ free.
+The three terms on the left become $L_\rho x$, $Mx$ and, since $\star$ is commutative,
+$Mx$ again. The right side becomes
+$\tfrac16\bigl(x+nx+x\bigr)$. That is \eqref{eq:contraction}. Take traces
+and use $\Tr L_\rho=B(\rho,\rho)$ to get \eqref{eq:trM}.
+\end{proof}
+
+\begin{lemma}[The Gram form of the cubic]\label{lem:gram}
+In a nondegenerate eiconal algebra let $G(a,b)=\sum_{j,k}c_{ajk}c_b{}^{jk}$ be
+the Gram form of $c$. Then
+$\Tr(L_aL_b)=G(a,b)$ for all $a,b\in V$, and hence
+\begin{equation}\label{eq:csq}
+  \|c\|^2=\Tr M=\frac{n(n+2)}{12}-\tfrac12B(\rho,\rho).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\Tr(L_aL_b)=\sum_jB\bigl(a\star(b\star e_j),e^j\bigr)
+ =\sum_jc\bigl(a,b\star e_j,e^j\bigr)=\sum_{j,k}c_{ajk}c_b{}^{jk}$
+by total symmetry of $c$. Contracting $a,b$ against dual bases turns the left
+side into $\Tr M$ and the right side into the full contraction $\|c\|^2$. Now
+apply \eqref{eq:trM}.
+\end{proof}
+
+\begin{proposition}{Curvature trace}{curvtrace}
+In any nondegenerate eiconal algebra of dimension $n$,
+\begin{equation}\label{eq:trR}
+  \Tr\Rstar=\tfrac12\bigl(B(\rho,\rho)-\Tr M\bigr)+\frac{n(n-1)}{6}
+  =\frac{n(n-2)}{8}+\frac34B(\rho,\rho).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The basis $\{e_i\wedge e_j\}_{i<j}$ of $\Lambda^2V$ has dual basis
+$\{e^i\wedge e^j\}_{i<j}$ for \eqref{eq:lambdaform}, and
+$\langle A,z\wedge w\rangle=-B(Az,w)$, so
+\[
+  \Tr\Rstar=-\sum_{i<j}B\bigl(\delta_{e_i,e_j}e^i,e^j\bigr)
+  =-\tfrac12\sum_{i,j}B\bigl(\delta_{e_i,e_j}e^i,e^j\bigr),
+\]
+the summand being symmetric in $(i,j)$. Expand $\delta$ by \eqref{eq:delta}.
+The first commutator term is
+$\sum_{i,j}B\bigl(e_i\star(e_j\star e^i),e^j\bigr)
+ =\sum_{i,j}B(e_j\star e^i,\,e_i\star e^j)=\Tr M$ by \Cref{lem:gram}. The
+second is $-\sum_jB(e_j\star\rho,e^j)=-\Tr L_\rho=-B(\rho,\rho)$. The wedge
+term contributes
+$\tfrac13\sum_{i,j}\bigl(\delta^i_j\delta^j_i-\delta^i_i\delta^j_j\bigr)
+ =\tfrac13(n-n^2)$. Assembling,
+\[
+  \Tr\Rstar=-\tfrac12\Bigl(\Tr M-B(\rho,\rho)+\tfrac{n-n^2}{3}\Bigr)
+  =\tfrac12\bigl(B(\rho,\rho)-\Tr M\bigr)+\frac{n(n-1)}{6},
+\]
+and substituting \eqref{eq:trM} gives the closed form:
+$\tfrac34B(\rho,\rho)+n\bigl(\tfrac{4(n-1)-(n+2)}{24}\bigr)
+ =\tfrac34B(\rho,\rho)+\tfrac{n(n-2)}{8}$.
+\end{proof}
+
+\begin{proposition}{Defect identity and defect trace}{defecttrace}
+Give $\so(V,B)\cong\Lambda^2V$ the form \eqref{eq:lambdaform} and
+$\Sym^3V^{*}$ the full contraction with $B^{-1}$, and write
+$\{S,\,\cdot\,\}$ for the operator $A\mapsto SA+AS$ on $\so(V,B)$, where $S$
+is $B$-self-adjoint. Then in any nondegenerate eiconal algebra of dimension
+$n$,
+\begin{equation*}\tag{D}\label{eq:defectidentity}
+  D_c^{*}D_c=\frac{n+10}{2}\,I-12\,\Rstar-\frac32\,\{L_\rho,\,\cdot\,\},
+\end{equation*}
+and consequently
+\begin{equation}\label{eq:trDD}
+  \Tr(D_c^{*}D_c)=3(n+1)\|c\|^2-6B(\rho,\rho)
+  =\frac{n(n+1)(n+2)}{4}-\frac{3(n+5)}{2}B(\rho,\rho).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $A_{mi}=B_{mt}A^t{}_i$. This is antisymmetric because $A\in\so(V,B)$. Then
+$(D_cA)_{ijk}=A^m{}_ic_{mjk}+A^m{}_jc_{imk}+A^m{}_kc_{ijm}$, and
+$\langle D_cA,D_cA'\rangle$ is a sum of nine terms. In three of them $A$ and $A'$ act on the same
+slot of $c$, and in six on different slots. Since $c$ is totally symmetric, the three are equal to
+one another, and so are the six. Hence
+\begin{equation}\label{eq:ninefold}
+  \langle D_cA,D_cA'\rangle
+  =3\,A^m{}_iA'^{pi}G_{mp}+6\,A^{mi}A'^{pj}c_{mjk}c_{ip}{}^{k}.
+\end{equation}
+For $X\in\so(V,B)$ we have $\langle X,A'\rangle=\tfrac12X_{pj}A'^{pj}$. So we get the
+operator $D_c^{*}D_c$ if we antisymmetrize the coefficient of
+$A'^{pj}$ and double it. By \Cref{lem:gram}, $G(a,b)=B(Ma,b)$, so the first term
+contributes $3(MA+AM)$. The second contributes $12X$ with
+$X_{pj}=A^{mi}c_{mjk}c_{ip}{}^{k}$, which is already antisymmetric.
+
+To identify $X$, take $A=x\wedge y$. Then $A^{mi}=x^my^i-y^mx^i$, so
+$X_{pj}=B(x\star e_j,y\star e_p)-B(y\star e_j,x\star e_p)
+ =-B\bigl([L_x,L_y]e_j,e_p\bigr)$ by \eqref{eq:Rsym}. That is
+$X=-[L_x,L_y]=\tfrac13A-\Rstar A$ by \eqref{eq:delta}, and by linearity
+\begin{equation}\label{eq:generaldefect}
+  D_c^{*}D_c=4I-12\Rstar+3\{M,\,\cdot\,\} .
+\end{equation}
+Now substitute $M=\tfrac{n+2}{12}I-\tfrac12L_\rho$ from \eqref{eq:contraction}:
+$3\{M,\,\cdot\,\}=\tfrac{n+2}{2}I-\tfrac32\{L_\rho,\,\cdot\,\}$, which is
+\eqref{eq:defectidentity}.
+
+For the trace, $\{S,x\wedge y\}=Sx\wedge y+x\wedge Sy$ for self-adjoint $S$, so
+$\{S,\,\cdot\,\}$ has trace $(n-1)\Tr S$ on $\Lambda^2V$. By
+\eqref{eq:generaldefect} and the first form of \eqref{eq:trR},
+\[
+  \Tr(D_c^{*}D_c)=2n(n-1)-6\bigl(B(\rho,\rho)-\Tr M\bigr)-2n(n-1)
+  +3(n-1)\Tr M=3(n+1)\|c\|^2-6B(\rho,\rho),
+\]
+and substituting \eqref{eq:csq} gives the second form.
+\end{proof}
+
+The proof uses \eqref{eq:E} only once, through the contraction
+\eqref{eq:contraction}. Formula \eqref{eq:generaldefect} holds for every commutative
+$B$-associative product. For $n\ge3$ the map $S\mapsto\{S,\,\cdot\,\}$ is
+injective, so \eqref{eq:defectidentity} is equivalent to \eqref{eq:contraction},
+and it is weaker than \eqref{eq:E}.
+
+The $4\times4$ matrices are an example. On the trace-zero
+symmetric ones take $B(x,y)=\Tr(xy)$ and
+$x\star y=t\bigl(\tfrac12(xy+yx)-\tfrac14\Tr(xy)I\bigr)$, so that $n=9$. Here $\rho=0$
+and $M$ is a scalar, so \eqref{eq:defectidentity} holds for a suitable $t$. But no $t$ gives
+\eqref{eq:E}, because $y=\mathrm{diag}(1,1,-1,-1)$ has $y\star y=0$ and $B(y,y)=4$. For $n\ge3$ the
+relation \eqref{eq:defectidentity}
+together with $D_c\Rstar=0$ does imply \eqref{eq:E}; this is \Cref{prop:converse}.
+
+\begin{remark}[Why the coefficients are what they are]\label{rem:harmonic}
+The numbers in \Cref{prop:defecttrace} also come from the representations of $\so(n)$. Split $c$
+into its $B$-harmonic part $h$ and its trace part
+$c_{\mathrm{tr}}=\tfrac1{n+2}\bigl(B\otimes\rho+\text{cyclic}\bigr)$. Then
+$\|c_{\mathrm{tr}}\|^2=3B(\rho,\rho)/(n+2)$. Take the quadratic
+Casimir of $\so(n)$ in the normalization induced by
+\eqref{eq:lambdaform}, where it is $n-1$ on the vector module. It acts
+by $d(d+n-2)$ on harmonic tensors of degree $d$. Thus
+$\Tr(D_c^{*}D_c)=3(n+1)\|h\|^2+(n-1)\|c_{\mathrm{tr}}\|^2$, which
+rearranges to \eqref{eq:trDD}. This explains the two numbers $3(n+1)$ and $n-1$. We gave the proof
+by contraction because it needs no facts about the harmonic decomposition.
+\end{remark}
+
+\begin{theorem}{Spectral constants}{spectral}
+Let $\dim V=26$ over a field of characteristic zero.
+
+\emph{Albert branch.} Here $\rho=0$, $\|c\|^2=\tfrac{182}{3}$,
+$\Tr\Rstar=78$ and $\Tr(D_c^{*}D_c)=4914$, and
+\begin{equation}\label{eq:albertconstants}
+  \Rstar=\tfrac32\,\Pi_{52},\qquad D_c^{*}D_c=18\,\Pi_{273},
+  \qquad
+  I_{\Lambda^2V}=\tfrac1{18}D_c^{*}D_c+\tfrac23\Rstar .
+\end{equation}
+
+\emph{Spin branch.} Here $B(\rho,\rho)=96$, $\|c\|^2=\tfrac{38}{3}$,
+$\Tr\Rstar=150$ and $\Tr(D_c^{*}D_c)=450$, and
+\begin{equation}\label{eq:spinconstants}
+  \Rstar=\tfrac12\,\Pi_{300},\qquad D_c^{*}D_c=18\,\Pi_{25},
+  \qquad
+  I_{\Lambda^2V}=\tfrac1{18}D_c^{*}D_c+2\Rstar .
+\end{equation}
+Here $\Pi_r$ denotes the orthogonal projection onto the $r$-dimensional
+summand of $\Lambda^2V$ named in \eqref{eq:f4tensor} or \eqref{eq:spintensor}.
+\end{theorem}
+
+\begin{proof}
+\step{$\rho$ on each branch}
+$\rho$ is $\Der(J)$-invariant. On the Albert branch $V$ is the irreducible
+nontrivial $26$, which contains no nonzero invariant vector, so $\rho=0$. On the spin
+branch use the model \eqref{eq:spinmodel}. For $x=(a,u)$ the operator
+$L_x$ sends $(b,v)$ to $\bigl(-ab+\tfrac13q(u,v),\,av+bu\bigr)$, so its trace
+is $-a+25a=24a$. Since $B\bigl((r,s),(a,u)\bigr)=6ra+2q(s,u)$, the condition
+$B(\rho,x)=24a$ gives $\rho=(4,0)$ and $B(\rho,\rho)=6\cdot16=96$.
+
+\step{the traces}
+Substitute $n=26$ and these values of $B(\rho,\rho)$ into \eqref{eq:csq},
+\eqref{eq:trR} and \eqref{eq:trDD}. On the Albert branch
+$\|c\|^2=\tfrac{26\cdot28}{12}=\tfrac{182}{3}$,
+$\Tr\Rstar=\tfrac{26\cdot24}{8}=78$ and
+$\Tr(D_c^{*}D_c)=\tfrac{26\cdot27\cdot28}{4}=4914$. On the spin branch
+$\|c\|^2=\tfrac{182}{3}-48=\tfrac{38}{3}$,
+$\Tr\Rstar=78+\tfrac34\cdot96=150$ and
+$\Tr(D_c^{*}D_c)=4914-\tfrac{93}{2}\cdot96=450$.
+
+\step{the scalars}
+By \Cref{thm:defectkernel} and \Cref{thm:curvature}, $D_c\Rstar=0$ and
+$\im\Rstar=\ker D_c=\Der(J)$. Both operators are self-adjoint, so each vanishes on one of the two
+summands $\Der(J)$ and $\Der(J)^{\perp}$.
+
+On the Albert branch \eqref{eq:defectidentity} is
+$D_c^{*}D_c=18I-12\Rstar$. On $\Der(J)$ the left side is zero, so
+$\Rstar=\tfrac32$ there. On $\Der(J)^{\perp}=\ker\Rstar$ it gives
+$D_c^{*}D_c=18$.
+
+On the spin branch $L_\rho$ is $-4$ on $k\rho$ and $4$ on $W$,
+so $\{L_\rho,\,\cdot\,\}$ is $8$ on $\so(W)=\Der(J)$ and $0$ on
+$\rho\wedge W=\Der(J)^{\perp}$. Hence $12\Rstar=18-12$ on the first and
+$D_c^{*}D_c=18$ on the second.
+
+These scalars agree with the traces:
+$78=\tfrac32\cdot52$, $4914=18\cdot273$, $150=\tfrac12\cdot300$ and
+$450=18\cdot25$. The partitions of unity follow since
+$\Pi_{\Der J}+\Pi_{\Der J^{\perp}}=I$.
+\end{proof}
+
+\begin{corollary}[A universal defect coefficient]\label{cor:universal}
+For every nondegenerate $26$-dimensional eiconal algebra over a field of
+characteristic zero,
+\begin{equation}\label{eq:universal}
+  D_c^{*}D_c=18\bigl(I-\Pi_{\Der J}\bigr),
+  \qquad\text{equivalently}\qquad
+  \Pi_{\Der J}=I-\tfrac1{18}D_c^{*}D_c .
+\end{equation}
+The curvature coefficient $\kappa$ in $\Rstar=\kappa\,\Pi_{\Der J}$ is not
+universal: it is $\tfrac32$ on the
+Albert branch and $\tfrac12$ on the other, and is therefore itself a complete
+recognition invariant.
+\end{corollary}
+
+\begin{proof}
+By \Cref{thm:dichotomy} there are two branches, and \Cref{thm:spectral} gives
+\eqref{eq:universal} on both.
+\end{proof}
+
+We can see the reason in \eqref{eq:defectidentity}. The branches differ only
+in $\Rstar$ and $\{L_\rho,\,\cdot\,\}$. Both of these vanish on
+$\Der(J)^{\perp}$, so only the constant $(n+10)/2=18$ is left there.
+\Cref{thm:tracevector} proves the same in every dimension $n\ge3$,
+without the two models.
+
+\begin{remark}[Normalizing the defect]\label{rem:lambdanorm}
+The value $18$ depends on a convention. It belongs to $D_c$ as defined in \eqref{eq:defect}, the
+full infinitesimal action on tensors, and to the two inner products of
+\Cref{prop:defecttrace}. If we take the average over the three slots in place of the sum, we
+have the normalized defect $\widehat D_c=\tfrac13D_c$. On the Albert branch it has
+$\widehat D_c^{*}\widehat D_c=\tfrac19D_c^{*}D_c=2\Pi_{273}$ and the partition
+$I=\tfrac12\widehat D_c^{*}\widehat D_c+\tfrac23\Rstar$. So a text must
+either keep the full action and quote $18$, or define $\widehat D_c$ and quote
+$2$. If the factor of three is not stated, the two values seem to contradict each other.
+\end{remark}
+
+\begin{center}
+\refstepcounter{table}\label{tab:ledger}%
+\small
+\begin{tabular}{lrr}
+  \toprule
+  \estabhead{invariant} & \estabhead{Albert branch} & \estabhead{spin branch} \\
+  \midrule
+  $\dim J$                                   & $27$   & $27$ \\
+  generic degree                             & $3$    & $3$ \\
+  simple                                     & yes    & no \\
+  special                                    & no     & yes \\
+  $B(\rho,\rho)$                             & $0$    & $96$ \\
+  $\|c\|^2=\Tr M$                            & $182/3$ & $38/3$ \\
+  $\dim\Der(J)=\dim\ker D_c=\rank\Rstar$     & $52$   & $300$ \\
+  $\Lambda^2V$                               & $52\oplus273$ & $300\oplus25$ \\
+  $\Tr\Rstar$                                & $78$   & $150$ \\
+  $\kappa$ in $\Rstar=\kappa\Pi$             & $3/2$  & $1/2$ \\
+  $\Tr(D_c^{*}D_c)$                          & $4914$ & $450$ \\
+  $\lambda$ in $D_c^{*}D_c=\lambda\Pi^{\perp}$ & $18$ & $18$ \\
+  $\dim(\Sym^2V^{*})^{\Der(J)}$              & $1$    & $2$ \\
+  Peirce profile at a primitive idempotent   & $(1,16,10)$ & $(1,0,26)$, $(1,24,2)$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\medskip
+{\small\noindent\textit{\Cref{tab:ledger}. The two branches side by side.} The rows that differ
+separate the branches. The rows for $\|c\|^2$, $\Tr\Rstar$ and $\Tr(D_c^{*}D_c)$ are
+\eqref{eq:csq}, \eqref{eq:trR} and \eqref{eq:trDD} at $n=26$ once
+$B(\rho,\rho)$ is known, and $\kappa$ and $\lambda$ follow by dividing the traces
+by the ranks. The other rows come from \Cref{thm:dichotomy},
+\Cref{thm:recognition} and \Cref{sec:modules}. All entries except the generic degree,
+simplicity and speciality were confirmed (for $\Lambda^2V$, the dimensions) in exact
+rational arithmetic on the models of \Cref{ex:branches}; see \Cref{sec:verify}.\par}
+
+\begin{schemfigure}
+\centering
+\begin{tikzpicture}
+\begin{axis}[es bar, ybar stacked, bar shift=0pt, bar width=34pt,
+             symbolic x coords={Albert, spin},
+             xtick=data, ymin=0, ymax=340,
+             ylabel={$\dim$}, width=8.4cm, height=6.2cm,
+             enlarge x limits=0.55,
+             nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\scriptsize}]
+  \addplot[fill=esPlotBlue, draw=esPlotInk]  coordinates {(Albert,52) [52] (spin,300) [300]};
+  \addplot[fill=esPlotAmber, draw=esPlotInk] coordinates {(Albert,273) [273] (spin,25) [25]};
+\end{axis}
+\end{tikzpicture}
+\end{schemfigure}
+\schemcap{FIG.\ 2}{The space $\Lambda^2V$ has dimension $325$ on both
+branches, and it splits in two ways and no others: $52\oplus273$ or $300\oplus25$.
+The lower block is $\Der(J)=\im\Rstar=\ker D_c$. The upper block is its
+orthogonal complement $\im D_c^{*}$. The two bars have the same height. Only the place of the
+cut tells the branches apart.}
+
+The relation \eqref{eq:defectidentity} also settles the general case. For $n=5$ we know two
+examples. The trace-zero symmetric $3\times3$ matrices have $\rho=0$, and $\Der(J)$ has dimension
+$3$. The trace-zero space of $k\oplus\Jspin(4)$ has $\rho\neq0$ with $B(\rho,\rho)=\tfrac32$, and
+$\Der(J)$ is $\so_4$, of dimension $6$. By the next
+theorem the vector $\rho$ decides in the same way for every $n\ge3$. The proof does not use
+\Cref{thm:dichotomy}, or any classification.
+
+It starts from $\delta_{\rho,y}=0$ for all $y$, which holds because every derivation sends $\rho$ to
+$0$. This gives $L_\rho^2=\tfrac16B(\rho,\rho)I$. If $\rho\neq0$, it follows that $L_\rho$ is a scalar on
+$\rho^{\perp}$, and only the product of the spin branch is left. If $\rho=0$, then
+\eqref{eq:defectidentity} shows that $\Rstar$ is a multiple of the projection onto $\Der(J)$, and most of
+the work is to show that $V$ is irreducible.
+
+\begin{theorem}{The trace vector decides}{tracevector}
+Let $k$ have characteristic zero, let $(V,B,\star)$ be a nondegenerate eiconal
+algebra with $n=\dim V\ge3$, and let $J=ke\oplus V$. Exactly one of the
+following holds.
+\begin{esenumerate}
+  \item[(i)] $\rho=0$. Then $J$ is simple and stays simple under every scalar
+    extension, $\Der(J)$ acts irreducibly on $V$, also over $\bar k$, and
+    \[
+      \Rstar=\tfrac{n+10}{24}\,\Pi_{\Der J},\qquad
+      \dim\Der(J)=\frac{3n(n-2)}{n+10}=3n-36+\frac{360}{n+10} .
+    \]
+  \item[(ii)] $\rho\neq0$. Then $B(\rho,\rho)=(n-2)^2/6$, and
+    $J\cong k\oplus\Jspin(W,q)$ with $W=\rho^{\perp}$, $q=\tfrac12B|_W$ and
+    $\dim W=n-1$. Moreover $\Der(J)=\so(W)$ and
+    $\Rstar=\tfrac12\Pi_{\Der J}$.
+\end{esenumerate}
+In both cases $D_c^{*}D_c=\tfrac{n+10}{2}\bigl(I-\Pi_{\Der J}\bigr)$.
+\end{theorem}
+
+\begin{proof}
+Put $r=B(\rho,\rho)$, $p=\rho\star\rho$ and $\hh=\ker D_c$. By
+\Cref{thm:curvature}(i) and \Cref{thm:defectkernel},
+$\im\Rstar\subseteq\hh=\Der(J)$, so $D_c\Rstar=0$.
+
+\step{invariant subspaces}
+Let $U\subseteq V$ be $\hh$-invariant, $u\in U$ and $w\in U^{\perp}$. For every
+$A\in\so(V,B)$ the operator $\Rstar A$ lies in $\hh$ and maps $u$ into $U$. So
+$\langle\Rstar(u\wedge w),A\rangle
+ =\langle u\wedge w,\Rstar A\rangle=-B\bigl((\Rstar A)u,w\bigr)=0$, and hence
+$\delta_{u,w}=0$, that is $[L_u,L_w]=-\tfrac13u\wedge w$. Applied to $u$ this
+says $u\star(u\star w)-w\star(u\star u)=\tfrac13B(u,u)w$. Together with
+\eqref{eq:linE} at $x=u$, $h=w$ it gives
+\begin{equation*}\tag{I}\label{eq:invsub}
+  u\star(u\star w)=\tfrac16B(u,u)\,w,\qquad
+  (u\star u)\star w=-\tfrac16B(u,u)\,w
+  \qquad(u\in U,\ w\in U^{\perp}).
+\end{equation*}
+
+\step{the vector $\rho$}
+$\hh$ annihilates $\rho$, so the same computation gives $\delta_{\rho,y}=0$ for
+\emph{every} $y\in V$. Applying $\delta_{\rho,y}=0$ to $\rho$ and adding
+\eqref{eq:linE} at $x=\rho$, $h=y$ as before, now keeping the terms in
+$B(\rho,y)$, we get
+\[
+  L_\rho^2=\tfrac r6\,I,\qquad
+  p\star y=\tfrac13B(\rho,y)\rho-\tfrac r6\,y .
+\]
+Since $L_\rho^2$ is a scalar, $\{L_\rho,[L_\rho,L_y]\}=[L_\rho^2,L_y]=0$, and
+$[L_\rho,L_y]=-\tfrac13\rho\wedge y$, so $\{L_\rho,\rho\wedge y\}=0$, that is
+\[
+  p\wedge y+\rho\wedge(\rho\star y)=0\qquad\text{for all }y .
+\]
+Apply this at $y=e_i$ to $e^i$ and sum: the result is
+$(np-p)+(r\rho-p)=0$, so $(n-2)p=-r\rho$. Then
+$(r/6)\rho=L_\rho p=\bigl(\tfrac{r}{n-2}\bigr)^2\rho$. If $r=0$, then $p=0$
+and the formula for $p\star y$ gives $B(\rho,y)\rho=0$ for all $y$, so $\rho=0$.
+Otherwise $r=(n-2)^2/6$.
+
+\step{(ii)}
+Let $\rho\ne0$ and $\nu=r/(n-2)=(n-2)/6$, so $p=-\nu\rho$ and $\nu^2=r/6$. The
+last display becomes $\rho\wedge(\rho\star y-\nu y)=0$, so
+$\rho\star y-\nu y\in k\rho$. For $y\in W$ also
+$B(\rho\star y,\rho)=B(y,p)=0$, hence $\rho\star y=\nu y$. For $u,v\in W$ it
+follows that $B(u\star v,\rho)=\nu B(u,v)$, so
+$u\star v=(\nu/r)B(u,v)\rho+m(u,v)$ with $m(u,v)\in W$. Now \eqref{eq:E}
+gives $\tfrac16B(u,u)u=\tfrac{\nu^2}{r}B(u,u)u+u\star m(u,u)$, so
+$u\star m(u,u)=0$, and pairing with $\rho$ gives $B(m(u,u),u)=0$. The trilinear
+form $B(m(u,v),w)=c(u,v,w)$ on $W$ is symmetric, so it vanishes, and $m=0$.
+With $\rho/\nu$ in the place of $(1,0)$ and $q=\tfrac12B|_W$ this is the
+product \eqref{eq:spinmodel}, with $B(\rho/\nu,\rho/\nu)=r/\nu^2=6$. For every
+nondegenerate $(W,q)$ over $k$, as in \Cref{ex:branches}, that is the product on
+the trace-zero space of $k\oplus\Jspin(W,q)$, so
+$J\cong k\oplus\Jspin(W,q)$ by \Cref{thm:unitization}. An element of $\hh$ kills
+$\rho$, and conversely $\so(W)$ preserves the product, so $\hh=\so(W)$. The
+operator $\{L_\rho,\,\cdot\,\}$ is $2\nu=\tfrac{n-2}{3}$ on $\so(W)$ and $0$ on
+$\rho\wedge W$. By \eqref{eq:defectidentity}, on $\so(W)=\ker D_c$ we have
+$12\Rstar=\tfrac{n+10}2-\tfrac{n-2}2=6$; on $\rho\wedge W$ we have $\Rstar=0$
+by the previous step, and so $D_c^{*}D_c=\tfrac{n+10}2$.
+
+\step{(i): the operators}
+Let $\rho=0$, so $D_c^{*}D_c=\tfrac{n+10}2I-12\Rstar$. Composing with $\Rstar$
+gives $\Rstar^2=\tfrac{n+10}{24}\Rstar$, and an element of $\hh$ satisfies
+$\tfrac{n+10}2A=12\Rstar A$, so it lies in $\im\Rstar$. Hence $\im\Rstar=\hh$,
+$\Rstar=\tfrac{n+10}{24}\Pi_{\hh}$ and
+$D_c^{*}D_c=\tfrac{n+10}{2}(I-\Pi_{\hh})$. The dimension of $\hh$ is
+$\tfrac{24}{n+10}\Tr\Rstar$, with $\Tr\Rstar=\tfrac{n(n-2)}8$ by \eqref{eq:trR}.
+
+\step{(i): invariant decompositions}
+We may assume $k=\bar k$, since $\rho$ and $\hh$ are compatible with scalar
+extension. From \eqref{eq:delta} and \eqref{eq:contraction}, with $\rho=0$,
+\begin{equation*}\tag{R}\label{eq:ricci}
+  \sum_i\delta_{e_i,z}e^i=\Bigl(M-L_\rho-\tfrac{n-1}3\Bigr)z
+  =-\tfrac{n-2}4\,z .
+\end{equation*}
+If $\hh v=0$, then $\delta_{x,v}=0$ for all $x$ as above, so
+\eqref{eq:ricci} gives $v=0$: \emph{$V$ has no nonzero invariant vector.}
+
+Suppose $V=U\oplus U'$ with $U,U'$ nonzero, invariant and orthogonal. For dual
+bases $u_i,u^i$ of $U$, the vector $\sum_iu_i\star u^i$ is $\hh$-invariant,
+hence zero. But by the polarized form of \eqref{eq:invsub} it acts on $U'$ as
+$-\tfrac16\dim U$, a contradiction. So \emph{$V$ is not an orthogonal sum of two nonzero
+invariant subspaces.}
+
+\step{(i): complete reducibility}
+$\hh$ is the image of the orthogonal projection $\Pi_\hh$, so the trace form of
+$V$ is nondegenerate on $\hh$. Let $A\in\hh$ act as zero on every composition
+factor of $V$. Then $AA'$ is nilpotent for every $A'\in\hh$, so $\Tr(AA')=0$ and
+$A=0$. Hence $\hh$ has a faithful semisimple module and is reductive. The
+semisimple and nilpotent parts of an element of $\hh=\Der(J)$ lie in $\hh$
+again; for a central element the nilpotent part $A$ commutes with $\hh$, so
+$AA'$ is nilpotent and again $A=0$. So the center acts by semisimple operators,
+and $V$ is completely reducible \cite[I,\S6]{Bourbaki}.
+
+\step{(i): irreducibility}
+Suppose $V$ is reducible, and let $U$ be an irreducible submodule. By the last
+two steps $U\cap U^{\perp}\neq0$, so $U$ is totally isotropic. Let $X$ be any
+invariant complement of $U^{\perp}$. Then $B$ pairs $U$ with $X$ and is
+nondegenerate on $U\oplus X$, so $V=U\oplus X$ and $U^{\perp}=U$. Also
+$X\cong U^{*}$ is irreducible, so $X$ is totally isotropic for the same reason.
+Put $m=\dim U=n/2$, and let $u_i\in U$ and $x^i\in X$ be dual bases. Since
+$\rho=2\sum_iu_i\star x^i=0$ and $\delta_{u,u'}=0$ for $u,u'\in U$, the sum
+$\sum_i\delta_{u_i,u}x^i$ is zero, and \eqref{eq:ricci} is
+$\sum_i\delta_{x^i,u}u_i=-\tfrac{m-1}2u$. Written out with \eqref{eq:delta},
+\[
+  \sum_iu_i\star(x^i\star u)=\tfrac{m-1}3\,u,\qquad
+  \sum_ix^i\star(u_i\star u)=\tfrac{3-m}6\,u\qquad(u\in U).
+\]
+Let $Z$ be the span of $U\star U$, an invariant subspace. By
+\eqref{eq:invsub} with $w\in U=U^{\perp}$, $Z\star U=0$. If $Z=0$, the second
+sum is zero, so $m=3$ and $n=6$; but then
+$3n(n-2)/(n+10)=\tfrac92$ is not an integer. If $Z\supseteq U$, then
+$U\star U\subseteq Z\star U=0$, so $Z=0$, a contradiction. Otherwise
+$Z\cap U=0$ and $Z\neq0$, so $Z$ maps onto the irreducible $V/U$ and we may take
+$X=Z$. Then $x^i\star u=0$, the first sum is zero, and $m=1$, against $n\ge3$.
+
+\step{(i): simplicity}
+$J\otimes\bar k$ is semisimple by \Cref{prop:semisimple}. If it were not
+simple it would have a central idempotent $f\neq0,e$. As in
+the proof of \Cref{thm:recognition}(d) every derivation kills $f$, so
+$f-\tfrac13\Tr(f)e$ is a nonzero invariant vector in $V\otimes\bar k$, which
+does not exist. In case (ii) $J$ is not simple, so the cases exclude each
+other.
+\end{proof}
+
+\begin{remark}[Which dimensions]\label{rem:whichdims}
+In case (i) the number $360/(n+10)$ is an integer, so
+$n\in\{5,8,10,14,20,26,30,35,50,62,80,110,170,350\}$. Only $5,8,14,26$ are
+possible, with $\dim\Der(J)=3,8,21,52$ and defect coefficient
+$\tfrac{15}2,9,12,18$. This follows from the classification of simple Jordan
+algebras of degree three, and \Cref{thm:fourdims} proves it without a
+classification. For $n=2$ the vector $\rho$ is again zero, but
+$J\otimes\bar k\cong\bar k^3$ is not simple.
+\end{remark}
+
+\begin{remark}[A second proof of the dichotomy]\label{rem:secondproof}
+Let $n=26$. If $\rho\neq0$, \Cref{thm:tracevector}(ii) gives
+$J\cong k\oplus\Jspin(25)$ over $k$, with no descent argument. If $\rho=0$,
+\Cref{thm:tracevector}(i) gives $\dim\Der(J)=52$ and irreducibility over
+$\bar k$. Also $\Der(J)\subseteq\so(V,B)$ contains no nonzero scalar, so
+$\Der(J)\otimes\bar k\cong\ff$ on its minimal module by
+\Cref{blem:rigidity}. By \Cref{prop:invariants}, $B$ and $C$ are then the
+standard forms up to scalars. Scaling the identification makes the two forms
+$B$ agree, \eqref{eq:E} leaves only a sign for $C$, and $x\mapsto-x$ removes
+the sign. So $J\otimes\bar k$ is the split Albert algebra. This
+proof uses the classification of simple Lie algebras in place of the
+classification of Jordan algebras. \Cref{thm:coordinates} leads to a third
+proof, which uses neither.
+\end{remark}
+
+\subsection*{The case $\rho=0$}
+
+In case (i) of \Cref{thm:tracevector} we can determine the algebra $J\otimes\bar k$,
+again without a classification. The dimension $n$ is $5$, $8$, $14$
+or $26$ (\Cref{thm:fourdims}), and for $n=26$ the product $\star$ itself gives
+the octonions $\Oct$ and an isomorphism $J\otimes\bar k\cong H_3(\Oct)$
+(\Cref{thm:coordinates}).
+
+The proofs use vectors $w\neq0$ with $w\star w=w$.
+For the symmetric $3\times3$ matrices $w=\mathrm{diag}(2,-1,-1)$ is such a vector. Its square is
+$\mathrm{diag}(4,1,1)$, and removing the trace means subtracting $2$ from each diagonal entry. The
+matrix $\tfrac13(I+w)$ has a single $1$ in the upper left corner and is an idempotent. In the same way
+$\tfrac13(e+w)$ is always an idempotent of $J$, and \Cref{lem:idempotent} is its
+Peirce decomposition, written on $V$.
+
+The three matrices $w_1=\mathrm{diag}(2,-1,-1)$, $w_2=\mathrm{diag}(-1,2,-1)$ and
+$w_3=\mathrm{diag}(-1,-1,2)$ have sum zero. Such a triple is called a frame (\Cref{lem:frame}). It splits $V$ into
+the plane of the diagonal matrices and one space $V_i$ for each of the three off-diagonal places.
+Real matrices have one coordinate in each place, and $2+3=5$. Octonion matrices have eight, and
+$2+3\cdot8=26$. The last step is to find the multiplication of the octonions in the product of $V_2$
+and $V_3$, which lies in $V_1$.
+
+The ingredients are known. The relations in \Cref{lem:idempotent}, and the vectors
+$w_2,w_3$ in the proof of \Cref{lem:frame}, are also in
+\cite[Corollary~2.7, Lemmas~4.5, 5.7, 8.2 and~8.3]{FT26}. Over $\mathbb{R}$ with $B$
+definite, the two eigenspaces of \Cref{lem:idempotent} and the anticommuting
+involutions in the proof of \Cref{thm:fourdims} are in Tkachev \cite{TK10}, who
+finds the four dimensions from them with theorems of Hurwitz--Radon and Yiu, and
+uses Cartan's theorem only to identify the solutions. Cvitanovi\'c finds the
+four dimensions, for an irreducible $V$ over $\mathbb{R}$, from the dimensions of representations
+\cite[Sec.~19.2]{Cvitanovic08}, as described in \Cref{sec:standard}. Here $\rho=0$ gives the
+dimension of the eigenspaces directly, and $k$ is any field of characteristic zero.
+The composition algebra on a Peirce subspace, and the isomorphism with the hermitian
+$3\times3$ matrices over it, go back to Springer \cite{Springer59}, as summarized in
+\cite[pp.~98--100]{Mars66}.
+
+\begin{lemma}[Idempotent vectors]\label{lem:idempotent}
+Let $(V,B,\star)$ be a nondegenerate eiconal algebra, let $w\neq0$ in $V$
+satisfy $w\star w=w$, and put $V_\lambda(w)=\{v\in V:w\star v=\lambda v\}$. Then
+$B(w,w)=6$, and $V=kw\oplus V_{1/2}(w)\oplus V_{-1}(w)$ is an orthogonal sum.
+For $y,y'\in V_{-1}(w)$ and $x\in V_{1/2}(w)$,
+\begin{equation}\label{eq:peirce}
+  y\star y'=-\tfrac16B(y,y')\,w,\qquad y\star x\in V_{1/2}(w),\qquad
+  y\star(y'\star x)+y'\star(y\star x)=\tfrac14B(y,y')\,x .
+\end{equation}
+If $\rho=0$, then $\dim V_{1/2}(w)=\tfrac23(n-2)$ and
+$\dim V_{-1}(w)=\tfrac13(n+1)$.
+\end{lemma}
+
+\begin{proof}
+Identity \eqref{eq:E} at $w$ is $w=\tfrac16B(w,w)w$, so $B(w,w)=6$. By
+\eqref{eq:M} the operator $L_w$ is self-adjoint, so it preserves $w^{\perp}$,
+and eigenvectors for different eigenvalues are orthogonal. For
+$h\in w^{\perp}$, \eqref{eq:linE} at $x=w$ is $h\star w+2w\star(w\star h)=h$,
+that is $(2L_w-1)(L_w+1)h=0$. As $V=kw\oplus w^{\perp}$, this gives the
+decomposition, and $L_w$ has no eigenvalues other than $1$, $\tfrac12$ and $-1$.
+
+Let $u,v\in w^{\perp}$ with $w\star u=\lambda u$ and $w\star v=\mu v$. Then
+\eqref{eq:polarized} at $w,u,v$ is
+\[
+  w\star(u\star v)=-(\lambda+\mu)\,u\star v+\tfrac16B(u,v)\,w .
+\]
+For $\lambda=\mu=-1$ it says that $L_w$ multiplies
+$u\star v+\tfrac16B(u,v)w$ by $2$, so this vector is zero. For $\lambda=-1$ and
+$\mu=\tfrac12$ we have $B(u,v)=0$, so $u\star v\in V_{1/2}(w)$. Now take
+\eqref{eq:polarized} at $x,y,y'$. Here $B(x,y)=B(x,y')=0$ and
+$x\star(y\star y')=-\tfrac16B(y,y')\,w\star x=-\tfrac1{12}B(y,y')\,x$, and
+$\tfrac16+\tfrac1{12}=\tfrac14$ gives the last formula.
+
+If $\rho=0$, then the dimensions $a$ of $V_{1/2}(w)$ and $d$ of $V_{-1}(w)$
+satisfy $1+a+d=n$ and $1+\tfrac a2-d=\Tr L_w=0$.
+\end{proof}
+
+Over an algebraically closed field such a vector $w$ always exists, and for $\rho=0$ it is part of a
+frame.
+
+\begin{lemma}[Frames]\label{lem:frame}
+Let $k$ be algebraically closed and let $(V,B,\star)$ be a nondegenerate
+eiconal algebra with $V\neq0$. Then there is a $w\neq0$ in $V$ with
+$w\star w=w$. If $\rho=0$, then $V$ contains a \emph{frame}, that is three
+nonzero vectors $w_1,w_2,w_3$ with $w_i\star w_i=w_i$ and $w_1+w_2+w_3=0$.
+\end{lemma}
+
+\begin{proof}
+Choose $z$ with $s=B(z,z)\neq0$, and put $q=z\star z$ and $c=C(z)$. The
+polynomial $f(t)=t^3-\tfrac12s\,t-c$ has no triple root, since a triple root
+would be $0$ and then $s=0$. So $f$ has a simple root $t$, and
+$m=t^2-\tfrac16s=\tfrac13f'(t)$ is not zero. Let $u=q+tz$. By
+$z\star q=\tfrac16s\,z$, \eqref{eq:qsq} and $c=t^3-\tfrac12s\,t$,
+\[
+  u\star u=\bigl(t^2-\tfrac16s\bigr)q+\bigl(c+\tfrac13s\,t\bigr)z=m\,u,
+\]
+and by \eqref{eq:qq} and $B(z,q)=3c$ we have
+$B(u,u)=\tfrac16s^2+6tc+t^2s=6m^2$. So $u\neq0$, and $w=u/m$ satisfies
+$w\star w=w$.
+
+Let $\rho=0$ and $w_1=w$. By \Cref{lem:idempotent} the space $V_{-1}(w_1)$ is
+not zero and $B$ is nondegenerate on it, so it contains a $y$ with
+$B(y,y)=\tfrac92$. Put $w_2=-\tfrac12w_1+y$ and $w_3=-\tfrac12w_1-y$. The sum of
+the three vectors is $0$, and $B(w_1,w_2)=B(w_1,w_3)=-3$, so none of them is
+zero. By \eqref{eq:peirce},
+$w_2\star w_2=\tfrac14w_1-w_1\star y+y\star y=\tfrac14w_1+y-\tfrac34w_1=w_2$, and
+the same computation with $-y$ gives $w_3\star w_3=w_3$.
+\end{proof}
+
+The next theorem uses the action of $V_{-1}(w)$ on $V_{1/2}(w)$. For the symmetric $3\times3$ matrices
+$V_{-1}(w)$ is the lower $2\times2$ block, with trace zero, and $V_{1/2}(w)$ is $k^2$, the rest of the
+first row. Up to a factor, the block acts on $k^2$ by matrix multiplication. The two matrices
+$\mathrm{diag}(1,-1)$ and $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$ have square $1$
+and anticommute. In general we get $d=\dim V_{-1}(w)$ such operators. They need a space whose dimension
+is divisible by a power of two that grows quickly with $d$, but $V_{1/2}(w)$ has only the dimension
+$2d-2$.
+
+\begin{theorem}{The four dimensions}{fourdims}
+Let $k$ have characteristic zero, and let $(V,B,\star)$ be a nondegenerate
+eiconal algebra with $n=\dim V\ge3$ and $\rho=0$. Then $n$ is $5$, $8$, $14$ or
+$26$.
+\end{theorem}
+
+\begin{proof}
+The condition $\rho=0$ means that $\Tr L_x=0$ for all $x$, so it is preserved by
+extension of scalars, and we may assume $k=\bar k$. Take $w$ from
+\Cref{lem:frame} and put $d=\dim V_{-1}(w)=\tfrac13(n+1)$. Then $n=3d-1$ and
+$d\ge2$, and $V_{1/2}(w)$ has dimension $2d-2$.
+
+\step{anticommuting involutions}
+The form $B$ is nondegenerate on $V_{-1}(w)$, so this space has an orthogonal
+basis $y_1,\dots,y_d$ with $B(y_i,y_i)=8$. By \eqref{eq:peirce} the operators
+$T_i=L_{y_i}$ map $V_{1/2}(w)$ into itself, and on this space $T_i^2=1$ and
+$T_iT_j=-T_jT_i$ for $i\neq j$.
+
+\step{a power of two}
+Let $m=\lfloor d/2\rfloor$. Then $2^m$ divides $\dim V_{1/2}(w)$. This is the
+known statement on modules over the Clifford algebra of a nondegenerate
+quadratic form in $2m$ variables, and the argument is short. Put
+$G_j=\sqrt{-1}\,T_{2j-1}T_{2j}$ for $1\le j\le m$. These operators commute with
+one another and satisfy $G_j^2=1$, so $V_{1/2}(w)$ is the direct sum of $2^m$
+joint eigenspaces, one for each choice of the $m$ signs. The operator $T_{2j-1}$
+is invertible, anticommutes with $G_j$ and commutes with the other $G_l$. So it
+maps each joint eigenspace isomorphically onto the one whose signs differ
+only at $j$. Hence all $2^m$ of them have the same dimension.
+
+\step{arithmetic}
+So $2^m$ divides $2d-2$, and $m\ge1$. If $d=2m$, then $2d-2=2(2m-1)$ with $2m-1$
+odd, so $m=1$. If $d=2m+1$, then $2^m$ divides $4m$. This holds for $m=1,2,4$, it
+fails for $m=3$, and it fails for $m\ge5$ because then $2^m>4m$. So
+$d\in\{2,3,5,9\}$, and $n=3d-1$ is $5$, $8$, $14$ or $26$.
+\end{proof}
+
+\begin{lemma}[Components of a frame]\label{lem:components}
+Let $w_1,w_2,w_3$ be a frame in a nondegenerate eiconal algebra, and let
+$(i,j,l)$ be any cyclic permutation of $(1,2,3)$. Then $w_i\star w_j=w_l$ and
+$B(w_i,w_j)=-3$. Put $V_i=V_{1/2}(w_j)\cap V_{1/2}(w_l)$. Then
+$V=(kw_1+kw_2)\oplus V_1\oplus V_2\oplus V_3$ is an orthogonal sum, $w_i$ acts on
+$V_i$ as $-1$, and $V_i\star V_j\subseteq V_l$. For $x,x'\in V_i$ and
+$y\in V_j\oplus V_l$,
+\begin{equation}\label{eq:component}
+  x\star x'=-\tfrac16B(x,x')\,w_i,\quad
+  x\star(x\star y)=\tfrac18B(x,x)\,y,\quad
+  B(x\star y,x\star y)=\tfrac18B(x,x)B(y,y).
+\end{equation}
+If $\rho=0$, then $\dim V_i=\tfrac13(n-2)$.
+\end{lemma}
+
+\begin{proof}
+Since $w_l=-w_i-w_j$, the relation $w_l\star w_l=w_l$ is
+$w_i+w_j+2w_i\star w_j=w_l$, so $w_i\star w_j=w_l$, and $B(w_l,w_l)=6$ is
+$12+2B(w_i,w_j)=6$. Let $g=w_j-w_l$. Then $w_i\star g=-g$, so
+$g\in V_{-1}(w_i)$, and $B(g,g)=18$. By \eqref{eq:peirce}, $L_g^2=\tfrac94$ on
+$V_{1/2}(w_i)$, where $w_j+w_l=-w_i$ acts as $-\tfrac12$. So $V_{1/2}(w_i)$ is
+the orthogonal sum of two eigenspaces of the self-adjoint operator $L_g$. On one of
+them $w_j$ acts as $\tfrac12$ and $w_l$ as $-1$, and on the other it is the other way
+round. These are $V_l$ and
+$V_j$. On $V_i$ the vector $w_i=-w_j-w_l$ acts as $-1$, and $V_i$ is orthogonal
+to $w_j$ and $w_l$. Conversely, if $y\in V_{-1}(w_i)$ and $B(g,y)=0$, then
+$g\star y=0$ by \eqref{eq:peirce} and $(w_j+w_l)\star y=y$, so $y\in V_i$. This
+shows
+\[
+  V_{1/2}(w_i)=V_j\oplus V_l,\qquad V_{-1}(w_i)=kg\oplus V_i .
+\]
+Now \Cref{lem:idempotent} for $w_i$ gives the decomposition of $V$, the first two
+formulas of \eqref{eq:component} and the dimension of $V_i$. The third formula
+follows from the second by \eqref{eq:M}. For $x\in V_i$ and $y\in V_j$,
+\eqref{eq:peirce} for $w_i$ and for $w_j$ shows that $x\star y$ lies in
+$V_{1/2}(w_i)\cap V_{1/2}(w_j)=V_l$.
+\end{proof}
+
+The octonions are a composition algebra, and we need a few general facts.
+A \emph{composition algebra} is an algebra $A\neq0$ with an identity $1$ and a
+nondegenerate symmetric bilinear form $(x|y)$ such that
+$(xy|xy)=(x|x)(y|y)$. Then $(1|1)=1$, since $(x|x)=(1|1)(x|x)$ for all $x$, and
+$\bar x=2(x|1)1-x$ satisfies $\bar{\bar x}=x$ and $(\bar x|\bar y)=(x|y)$.
+Polarizing both factors of the composition law gives
+$(xy|zv)+(zy|xv)=2(x|z)(y|v)$. For $z=1$, and for $v=1$, this is
+\begin{equation}\label{eq:compadj}
+  (xy|v)=(y|\bar xv),\qquad (xy|z)=(x|z\bar y).
+\end{equation}
+So $(\overline{xy}|z)=(xy|\bar z)=(y|\bar x\bar z)=(yz|\bar x)=(z|\bar y\bar x)$.
+Hence $\overline{xy}=\bar y\bar x$, and $(\overline{xy}|z)$ is invariant under
+cyclic permutations of $x,y,z$. With \eqref{eq:compadj} the polarized law also
+gives
+\begin{equation}\label{eq:compquad}
+  x(\bar zy)+z(\bar xy)=2(x|z)\,y=(y\bar x)z+(y\bar z)x .
+\end{equation}
+Let $\mathbb{H}$ be the quaternion algebra with the orthonormal basis
+$1,\mathbf i,\mathbf j,\mathbf i\mathbf j$, where $\mathbf i^2=\mathbf j^2=-1$ and
+$\mathbf i\mathbf j=-\mathbf j\mathbf i$, and let $\Oct=\mathbb{H}\oplus\mathbb{H}$
+with the product $(a,b)(c,d)=(ac-\bar d\,b,\;da+b\,\bar c)$ and the form
+$(a|c)+(b|d)$. Over an algebraically closed field this is the split octonion
+algebra. The next lemma is the doubling argument in the proof of Hurwitz's
+theorem \cite[Ch.~1]{SV00}, in the one case that is needed.
+
+\begin{lemma}[Doubling]\label{lem:doubling}
+Let $k$ be algebraically closed and let $A$ be a composition algebra of dimension
+$8$. Then there is an isomorphism $\Oct\cong A$ that preserves the forms.
+\end{lemma}
+
+\begin{proof}
+If $(x|1)=0$, then $\bar x=-x$, and \eqref{eq:compquad} gives
+$x(xy)=(yx)x=-(x|x)y$. If also $(z|1)=(x|z)=0$, it gives $xz=-zx$. Choose
+orthonormal vectors $1,\mathbf i,\mathbf j$ in $A$. By \eqref{eq:compadj},
+$(\mathbf i\mathbf j|1)=-(\mathbf j|\mathbf i)=0$,
+$(\mathbf i\mathbf j|\mathbf i)=(\mathbf j|1)=0$ and
+$(\mathbf i\mathbf j|\mathbf j)=(\mathbf i|1)=0$, and
+$(\mathbf i\mathbf j|\mathbf i\mathbf j)=1$. So $\mathbf i$, $\mathbf j$ and
+$\mathbf i\mathbf j$ have square $-1$ and anticommute,
+$\mathbf i(\mathbf i\mathbf j)=-\mathbf j$ and
+$(\mathbf i\mathbf j)\mathbf j=-\mathbf i$. Hence
+$1,\mathbf i,\mathbf j,\mathbf i\mathbf j$ span a copy of $\mathbb{H}$ in $A$.
+
+Since $\dim A>4$, there is an $\ell\in\mathbb{H}^{\perp}$ with $(\ell|\ell)=1$. Let
+$a,b\in\mathbb{H}$ and $y\in A$. As $\bar\ell=-\ell$ and $(a|\ell)=0$,
+\eqref{eq:compquad} with $x=a$ and $z=\ell$ gives $a(\ell y)=\ell(\bar ay)$ and
+$(y\ell)a=(y\bar a)\ell$. The second formula with $y=1$ and $\bar b$ in the place
+of $a$ is $b\ell=\ell\bar b$. So
+\[
+  a(b\ell)=a(\ell\bar b)=\ell(\bar a\bar b)=\ell\,\overline{ba}=(ba)\ell,
+  \qquad (a\ell)b=(a\bar b)\ell .
+\]
+Also $\overline{b\ell}=\bar\ell\bar b=-b\ell$ and
+$(b\ell|\ell)=(b|\ell\bar\ell)=(b|1)$, so \eqref{eq:compquad} with $x=b\ell$,
+$z=\ell$, $y=a$ is $-(a(b\ell))\ell-(a\ell)(b\ell)=2(b|1)a$. Since
+$(a(b\ell))\ell=((ba)\ell)\ell=-ba$, we get
+\[
+  (a\ell)(b\ell)=ba-2(b|1)a=-\bar b\,a .
+\]
+By these three formulas $(a,b)\mapsto a+b\ell$ is a homomorphism $\Oct\to A$. Since
+$(b\ell|a)=(\ell|\bar ba)=0$ and $(a\ell|b\ell)=(a|b)$, it preserves the forms, so
+it is injective, and both sides have dimension $8$.
+\end{proof}
+
+Now we can find the octonions in $\star$. We cannot multiply two elements $x,y$ of $V_1$ with
+$\star$ directly, because their product $x\star y$ is a multiple of $w_1$. But we can first move $x$ to $V_2$ and
+$y$ to $V_3$, by multiplying with a fixed vector of $V_3$ and a fixed vector of $V_2$. The product of
+the two results lies in $V_1$ again.
+
+\begin{theorem}{Octonion coordinates}{coordinates}
+Let $k$ be algebraically closed of characteristic zero, and let $(V,B,\star)$ be
+a nondegenerate eiconal algebra with $\dim V=26$ and $\rho=0$. Let $w_1,w_2,w_3$
+be a frame with components $V_1,V_2,V_3$, and let $u_2\in V_2$ and $u_3\in V_3$
+satisfy $B(u_2,u_2)=B(u_3,u_3)=2$. A frame and such vectors exist.
+\begin{esenumerate}
+  \item[(i)] $V_1$ is a composition algebra isomorphic to $\Oct$, with
+    \[
+      xy=8\,(u_3\star x)\star(u_2\star y),\qquad 1=2\,u_2\star u_3,\qquad
+      (x|y)=\tfrac12B(x,y).
+    \]
+  \item[(ii)] The linear map
+    \[
+      \begin{pmatrix}\alpha_1&x_3&\bar x_2\\ \bar x_3&\alpha_2&x_1\\
+      x_2&\bar x_1&\alpha_3\end{pmatrix}
+      \longmapsto
+      \tfrac13\sum_{i=1}^3\alpha_i(e+w_i)
+      +\bar x_1+2u_3\star x_2+2u_2\star x_3
+    \]
+    is an isomorphism of $H_3(V_1)$, with the product $\tfrac12(XY+YX)$, onto
+    $J=ke\oplus V$.
+\end{esenumerate}
+So $J\cong H_3(\Oct)$.
+\end{theorem}
+
+\begin{proof}
+A frame exists by \Cref{lem:frame}. By \Cref{lem:components} each $V_i$ has
+dimension $8$ and $B$ is nondegenerate on it, so $u_2$ and $u_3$ exist. By
+\eqref{eq:component}, $L_{u_2}^2=\tfrac14$ on $V_1\oplus V_3$ and
+$L_{u_3}^2=\tfrac14$ on $V_1\oplus V_2$.
+
+\step{the composition algebra}
+For $x,y\in V_1$ we have $u_3\star x\in V_2$ and $u_2\star y\in V_3$, so
+$xy\in V_1$, and $1\in V_1$. Also $u_3\star1=2L_{u_3}^2u_2=\tfrac12u_2$ and
+$u_2\star1=2L_{u_2}^2u_3=\tfrac12u_3$, so $1y=4\,u_2\star(u_2\star y)=y$ and
+$x1=4\,(u_3\star x)\star u_3=x$. The third formula of \eqref{eq:component}, used
+three times, gives
+\[
+  B(xy,xy)=64\cdot\tfrac18\,B(u_3\star x,u_3\star x)\,B(u_2\star y,u_2\star y)
+  =8\cdot\tfrac14B(x,x)\cdot\tfrac14B(y,y)=\tfrac12B(x,x)B(y,y),
+\]
+that is $(xy|xy)=(x|x)(y|y)$. Now (i) follows from \Cref{lem:doubling}.
+
+\step{the three components}
+Define $\gamma_i\colon V_1\to V_i$ by $\gamma_1(x)=\bar x$,
+$\gamma_2(x)=2u_3\star x$ and $\gamma_3(x)=2u_2\star x$. Then
+$B(\gamma_i(x),\gamma_i(y))=2(x|y)$. This is clear for $i=1$, and it follows from
+\eqref{eq:M} for $i=2,3$, for instance
+$B(\gamma_2(x),\gamma_2(y))=4B(x,L_{u_3}^2y)=B(x,y)$. So $\gamma_i$ is injective, and
+bijective because the dimensions are equal. For every cyclic permutation $(i,j,l)$
+of $(1,2,3)$,
+\begin{equation}\label{eq:triality}
+  \gamma_i(x)\star\gamma_j(y)=\tfrac12\gamma_l(\overline{xy}) .
+\end{equation}
+For $(2,3,1)$ this holds because the left side is
+$4(u_3\star x)\star(u_2\star y)=\tfrac12xy$. So the symmetric tensor $c$ of
+\eqref{eq:cubictensor} satisfies
+$c(\gamma_2(x),\gamma_3(y),\gamma_1(z))=(\overline{xy}|z)$. The right side is
+invariant under cyclic permutations of $x,y,z$, so for every $(i,j,l)$
+\[
+  c(\gamma_i(x),\gamma_j(y),\gamma_l(z))=(\overline{xy}|z)
+  =B\bigl(\tfrac12\gamma_l(\overline{xy}),\gamma_l(z)\bigr).
+\]
+Both sides of \eqref{eq:triality} lie in $V_l=\gamma_l(V_1)$, where $B$ is
+nondegenerate, so \eqref{eq:triality} follows.
+
+\step{the product of $J$}
+Put $p_i=\tfrac13(e+w_i)$, so $p_1+p_2+p_3=e$. By \eqref{eq:product} and
+\Cref{lem:components},
+\begin{align*}
+  p_i\circ p_i&=\tfrac19\bigl((1+2)e+3w_i\bigr)=p_i, &
+  p_i\circ p_j&=\tfrac19\bigl((1-1)e+w_i+w_j+w_l\bigr)=0,\\
+  p_i\circ v&=\tfrac13(v+w_i\star v)=0 \quad(v\in V_i), &
+  p_i\circ v&=\tfrac13(v+w_i\star v)=\tfrac12v \quad(v\in V_j\oplus V_l).
+\end{align*}
+For $x,y\in V_1$ we have $\gamma_i(x)\circ\gamma_j(y)=\tfrac12\gamma_l(\overline{xy})$
+by \eqref{eq:triality}, since $V_i\perp V_j$, and
+\[
+  \gamma_i(x)\circ\gamma_i(y)=\tfrac23(x|y)\,e-\tfrac13(x|y)\,w_i
+  =(x|y)(e-p_i)=(x|y)(p_j+p_l).
+\]
+Let $X$ be the matrix in (ii). Its image is
+$\sum_i\alpha_ip_i+\sum_i\gamma_i(x_i)$. For each $i$ let $(i,j,l)$ be the cyclic
+permutation of $(1,2,3)$ that begins with $i$. The square of this element is
+\[
+  \sum_i\bigl(\alpha_i^2+(x_j|x_j)+(x_l|x_l)\bigr)p_i
+  +\sum_i\gamma_i\bigl((\alpha_j+\alpha_l)x_i+\overline{x_jx_l}\bigr).
+\]
+On the other side, $x\bar x=\bar xx=(x|x)1$ by \eqref{eq:compquad}, so $X^2$ has the
+diagonal entries $\alpha_i^2+(x_j|x_j)+(x_l|x_l)$, and in the place of $x_i$ it has
+the entry $(\alpha_j+\alpha_l)x_i+\bar x_l\bar x_j$. So the map preserves
+squares, and by polarization it preserves the product. It is bijective, since
+$p_1,p_2,p_3$ is a basis of $ke+kw_1+kw_2$ and each $\gamma_i$ is bijective.
+\end{proof}
+
+Let $k$ be arbitrary again, and let $\rho=0$ and $n=26$. Then
+$J\otimes\bar k\cong H_3(\Oct)$. This algebra is simple, by
+\Cref{thm:tracevector}(i), so $J$ is central simple. The algebra $H_3(\Oct)$ is
+exceptional \cite{Albert34}, \cite{Jacobson68}, and if $J$ were special then
+$J\otimes\bar k$ would be special. So $J$ is an Albert algebra. Together with
+\Cref{thm:tracevector}(ii) this is a proof of \Cref{thm:dichotomy} that uses no
+classification, neither of Jordan algebras nor of simple Lie algebras.
+
+For
+$n=5,8,14$ the same proof gives $J\otimes\bar k\cong H_3(A)$, where $A=V_1$ is a
+composition algebra of dimension $1$, $2$ or $4$.
+
+\subsection*{The eiconal identity from the defect identity}
+
+\Cref{prop:defecttrace} deduces \eqref{eq:defectidentity} from \eqref{eq:E}. We now go the other
+way. The definitions of $c$, $D_c$, $\Rstar$, $\rho$ and $M$ do not use \eqref{eq:E}. They
+make sense for every commutative product that satisfies \eqref{eq:M} for a
+nondegenerate form $B$.
+
+The proof first shows that $J=ke\oplus V$ is a Jordan algebra, because $D_c\Rstar=0$. Then it shows, by
+counting traces, that over the algebraic closure each $x\in V$ has three eigenvalues
+$\alpha,\beta,\gamma$, as a $3\times3$ matrix has. Their sum is zero, and three such numbers satisfy
+$\alpha^4+\beta^4+\gamma^4=\tfrac12(\alpha^2+\beta^2+\gamma^2)^2$. For $1,1,-2$ both sides are $18$.
+For $x$ this relation is $B(x\star x,x\star x)=\tfrac16B(x,x)^2$, and \eqref{eq:E} follows.
+
+\begin{proposition}{Converse to the defect identity}{converse}
+Let $k$ have characteristic zero, let $B$ be a nondegenerate symmetric form on
+$V$, let $n=\dim V\ge3$, and let $\star$ be a commutative product on $V$ with
+\eqref{eq:M}. Then \eqref{eq:E} holds if and only if \eqref{eq:defectidentity} and
+$D_c\Rstar=0$ hold.
+\end{proposition}
+
+\begin{proof}
+If \eqref{eq:E} holds, use \Cref{prop:defecttrace} and \Cref{thm:curvature}(iii).
+Now assume \eqref{eq:defectidentity} and $D_c\Rstar=0$. Since $n\ge3$,
+\eqref{eq:defectidentity} gives \eqref{eq:contraction}, as was noted after
+\Cref{prop:defecttrace}. We may extend the scalars and assume $k=\bar k$.
+
+\step{$J$ is a Jordan algebra}
+The proofs of (i) and (ii) in \Cref{thm:curvature} use only \eqref{eq:M}. By the
+pair symmetry in (ii),
+\[
+  B(\delta_{x,x\star x}z,w)=B(\delta_{z,w}x,\,x\star x)=c(\delta_{z,w}x,x,x)
+  =\tfrac13(D_c\delta_{z,w})(x,x,x)=0,
+\]
+so $\delta_{x,x\star x}=0$. Give $J=ke\oplus V$ the product \eqref{eq:product}. For
+$z=ae+x$ the square $z^2=z\circ z$ is $2ax+x\star x$ plus a multiple of $e$, so by
+(i) the operator $[L_z,L_{z^2}]$ kills $e$ and is $\delta_{x,x\star x}=0$ on $V$.
+This is the Jordan identity.
+
+\step{a trace identity}
+Let $T$ be the form \eqref{eq:tracebil} and put $T(z)=T(z,e)$. It is
+nondegenerate, and $T(z\circ w,u)$ is symmetric in $z,w,u$ by \eqref{eq:M}. So
+$T(z,w)=T(z\circ w)$, and every $L_z$ is self-adjoint for $T$. Let $z=ae+x$. By
+\eqref{eq:product},
+\[
+  \Tr L_z=(n+1)a+\Tr L_x,\qquad
+  \Tr L_z^2=(n+1)a^2+2a\Tr L_x+\tfrac23B(x,x)+\Tr L_x^2 ,
+\]
+where $L_x$ on the right acts on $V$. The first formula of \Cref{lem:gram} uses only
+\eqref{eq:M}, and with it \eqref{eq:contraction} paired with $x$ is
+$\Tr L_{x\star x}+2\Tr L_x^2=\tfrac{n+2}6B(x,x)$. Hence, for all $z\in J$,
+\begin{equation*}\tag{T}\label{eq:traceidentity}
+  4\Tr L_z^2+2\Tr L_{z^2}=(n+4)\,T(z^2)+4\,T(z)\Tr L_z-(n+2)\,T(z)^2 .
+\end{equation*}
+
+\step{nilpotent elements}
+Jordan algebras are power-associative; for this and for the Peirce decomposition
+used below see \cite{McCrimmon04}. We show that $L_w$ is nilpotent and $T(w)=0$ for
+every nilpotent $w\in J$, by induction on the least $m$ with $w^m=0$. The operators
+$L_w$ and $L_{w^2}$ commute, and the linearized Jordan identity gives
+$L_{w^3}=3L_{w^2}L_w-2L_w^3$. If $m\ge2$, the exponents of $w^2$ and $w^3$ are smaller
+than $m$. So by induction $L_{w^2}$ and $L_{w^3}$ are nilpotent, hence $L_w$ is
+nilpotent, and $T(w^2)=0$. Then \eqref{eq:traceidentity} at $z=w$ is
+$0=(n+2)T(w)^2$.
+
+\step{primitive idempotents}
+For an idempotent $f$ the space $J$ is the sum of the eigenspaces $J_1(f)$,
+$J_{1/2}(f)$, $J_0(f)$ of $L_f$, and $J_1(f)$ is an algebra with unit $f$. The three
+spaces are orthogonal for $T$, so $T$ is nondegenerate on $J_1(f)$. Let $f$ be
+primitive, that is, $f\neq0$ and $J_1(f)$ has no idempotents except $0$ and $f$.
+Let $y\in J_1(f)$. The polynomials in $y$ form an associative algebra with unit $f$
+and no other nonzero idempotent, so $y=af+\nu$ with $a\in k$ and a nilpotent
+polynomial $\nu$ in $y$. Hence $T(y)=a\,T(f)$ and $T(y,y)=T(y^2)=a^2\,T(f)$. As $T$ is
+not zero on $J_1(f)$, we get $T(f)\neq0$, and $T(y,y)=0$ for all $y$ in the
+hyperplane $T(y)=0$ of $J_1(f)$. This hyperplane is also orthogonal to $f$, so it
+is zero, and $J_1(f)=kf$. With $D=\dim J_{1/2}(f)$ we have $\Tr L_f=1+\tfrac D2$ and
+$\Tr L_f^2=1+\tfrac D4$, and \eqref{eq:traceidentity} at $z=f$ becomes
+\[
+  \bigl(T(f)-1\bigr)\bigl((n+2)\,T(f)-(6+2D)\bigr)=0 .
+\]
+
+\step{orthogonal idempotents}
+Let $f,g$ be primitive idempotents with $f\circ g=0$, and suppose that $T(f)\neq1$
+and $T(g)\neq1$. Then $(n+2)T(f)=6+2D$ and $(n+2)T(g)=6+2D'$, where
+$D'=\dim J_{1/2}(g)$. Since $f\circ g=0$, the operators $L_f$ and $L_g$ commute.
+Their eigenvalues are $1,\tfrac12,0$, so $4\Tr(L_fL_g)$ is an integer $\ge0$. But the
+polarized form of \eqref{eq:traceidentity} gives
+\[
+  4\Tr(L_fL_g)=2\,T(f)\Tr L_g+2\,T(g)\Tr L_f-(n+2)\,T(f)\,T(g),
+\]
+and $n+2$ times the right side is
+$(6+2D)(2+D')+(6+2D')(2+D)-(6+2D)(6+2D')=-12-2D-2D'<0$, a contradiction. Now let
+$e=f_1+\dots+f_r$ with orthogonal primitive idempotents. Then
+$T(f_1)+\dots+T(f_r)=T(e)=3$, and at most one $T(f_i)$ is not $1$. That one is
+$4-r$, and it is positive, since $(n+2)T(f_i)=6+2D$. So every $T(f_i)$ is a
+positive integer.
+
+\step{the identity \eqref{eq:E}}
+Let $x\in V$. The polynomials in $x$ form an associative algebra, so
+$x=\sum_ia_ig_i+\nu$ with $a_i\in k$, orthogonal idempotents $g_i$ with sum $e$, and
+$\nu$ nilpotent, all of them polynomials in $x$. Each $g_i$ is a sum of orthogonal
+primitive idempotents in $J_1(g_i)$, and all these together are orthogonal with sum
+$e$. So the $T(g_i)$ are positive integers with sum $3$. Let $\alpha,\beta,\gamma$ be
+the $a_i$, each written $T(g_i)$ times. For every polynomial $P$ the element
+$P(x)-\sum_iP(a_i)g_i$ is nilpotent, so $T(P(x))=P(\alpha)+P(\beta)+P(\gamma)$. As
+$T(x)=0$, we have $\alpha+\beta+\gamma=0$, hence
+$\alpha^4+\beta^4+\gamma^4=\tfrac12(\alpha^2+\beta^2+\gamma^2)^2$, that is
+$T(x^2,x^2)=\tfrac12T(x,x)^2$. Since $x^2=\tfrac13B(x,x)e+x\star x$, this says
+$B(x\star x,x\star x)=\tfrac16B(x,x)^2$, and \eqref{eq:E} follows by \Cref{cor:pde}.
+\end{proof}
+
+The condition $n\ge3$ was used only to get \eqref{eq:contraction}. For $n=1$ both
+\eqref{eq:defectidentity} and $D_c\Rstar=0$ are empty, since $\so(V,B)=0$. For $n=2$
+they do not imply \eqref{eq:E}. Take $V=k^2$ with $B((u,v),(u',v'))=uv'+vu'$ and
+$C(u,v)=\tfrac13u^3+u^2v+\tfrac19v^3$, so that
+$(u,v)\star(u,v)=(u^2+\tfrac13v^2,\,u^2+2uv)$. Then $\Rstar=0$, $\rho=(0,2)$, and
+both sides of \eqref{eq:defectidentity} are $6I$, but \eqref{eq:E} fails at $(0,1)$.
+
+\section{The 52-plane theorem and its constructions}
+\label{sec:constructors}
+
+So far we started from an eiconal algebra. Now we start from less, over an algebraically closed
+field. The input is a $52$-dimensional space $\hh$ of infinitesimal rotations of a
+$26$-dimensional space $V$ that is closed under the bracket and acts irreducibly. We show that $\hh$ must be $\ff$. The proof counts
+dimensions. The algebra $\ff$ leaves one quadratic and one cubic form on $V$ invariant, up to a
+factor, and after rescaling these two forms give the product $\star$.
+
+\begin{boxedlemma}{Dimension-52 rigidity}{rigidity}
+Let $k$ be algebraically closed of characteristic zero, let $V$ be a
+$26$-dimensional $k$-space, and let $\hh\subseteq\gl(V)$ be a Lie subalgebra
+that acts irreducibly on $V$, contains no nonzero scalar, and has
+$\dim\hh=52$. Then $\hh\cong\ff$ and $V$ is its minimal $26$-dimensional
+module $V_{\omega_4}$.
+\end{boxedlemma}
+
+\begin{proof}
+\step{$\hh$ is semisimple}
+A Lie subalgebra of $\gl(V)$ acting irreducibly in characteristic zero is
+reductive, and its center acts by scalars \cite[I,\S6]{Bourbaki}. By
+hypothesis $\hh$ contains no nonzero scalar, so the center is zero and $\hh$
+is semisimple.
+
+\step{$\hh$ is simple}
+Suppose $\hh=\gfr_1\oplus\dots\oplus\gfr_r$ with $r>1$ and each $\gfr_i$ simple.
+An irreducible module for a direct sum is an outer tensor product
+$V=V_1\otimes\dots\otimes V_r$, here with each $\dim V_i\ge2$. The only way to write $26$ as a
+product of at least two factors $\ge2$ is $2\cdot13$. So
+$r=2$, $\dim V_1=2$ and $\dim V_2=13$. A simple Lie algebra with a
+nontrivial two-dimensional module is $\slL_2$, of dimension $3$, so the other
+factor has dimension $52-3=49$. But no simple Lie algebra has dimension $49$. The
+classical dimensions are $n(n+2)$, $n(2n+1)$ and $n(2n-1)$, giving
+$3,8,15,24,35,48,63,\dots$; $10,21,36,55,\dots$; $15,28,45,66,\dots$, and
+the exceptional dimensions are $14,52,78,133,248$. This is a contradiction, so $r=1$.
+
+\step{identify}
+The only simple Lie algebra of dimension $52$ is $\ff$, by the same list. Its
+unique irreducible module of dimension $26$ is $V_{\omega_4}$
+\cite{Bourbaki,OV90}.
+\end{proof}
+
+\begin{theorem}{The 52-plane constructor}{fiftytwo}
+Let $k$ be algebraically closed of characteristic zero, let $(V,B)$ be a
+$26$-dimensional nondegenerate quadratic space, and let
+$\hh\subseteq\so(V,B)$ satisfy
+\[
+  \dim\hh=52,\qquad [\hh,\hh]\subseteq\hh,\qquad
+  V\text{ irreducible under }\hh .
+\]
+Then $\hh\cong\ff$, $V\cong V_{\omega_4}$,
+$\dim(\Sym^2V^{*})^{\hh}=\dim(\Sym^3V^{*})^{\hh}=1$, and the following
+construction produces an Albert algebra $J_{\hh}=ke\oplus V$:
+choose a nonzero $\hh$-invariant cubic $C_0$, define $\star_0$ by
+$B(x\star_0x,y)=d(C_0)_x(y)$, let $r_0\neq0$ be the scalar with
+$x\star_0(x\star_0x)=r_0B(x,x)x$, and set
+\[
+  C=tC_0,\qquad \star=t\star_0,\qquad t^2r_0=\tfrac16 .
+\]
+Then $(V,B,\star)$ is a nondegenerate eiconal algebra and $ke\oplus V$ is
+Albert. The two choices of $t$ differ by a sign and give isomorphic algebras
+via $ae+x\mapsto ae-x$.
+\end{theorem}
+
+\begin{proof}
+A nonzero scalar is not $B$-skew, so $\hh\subseteq\so(V,B)$ contains none. Hence
+\Cref{blem:rigidity} applies
+and $\hh\cong\ff$ on $V_{\omega_4}$. The invariant-space dimensions are
+\Cref{prop:invariants}, and $B$ itself spans the invariant quadratic line.
+
+Transport a module isomorphism $\varphi$ to the standard model $(V_{\rm
+std},B_{\rm std},\star_{\rm std})$ of \Cref{ex:branches}. Then $C_0$
+corresponds to $t_0C_{\rm std}$ and $B$ to $u_0B_{\rm std}$ for nonzero
+scalars, so $x\star_0x=(t_0/u_0)\,x\star_{\rm std}x$ and
+\[
+  x\star_0(x\star_0x)=\Bigl(\frac{t_0}{u_0}\Bigr)^{\!2}\cdot
+  \tfrac16B_{\rm std}(x,x)\,x
+  =\frac{t_0^2}{6u_0^3}\,B(x,x)\,x,
+\]
+so $r_0=t_0^2/(6u_0^3)\neq0$.
+
+With $t^2r_0=\tfrac16$ we get
+$x\star(x\star x)=t^2r_0B(x,x)x=\tfrac16B(x,x)x$, which is \eqref{eq:E}. The identity
+\eqref{eq:M} holds because $B(x\star y,z)=t\,d(C_0)$ polarized is totally
+symmetric, and $\tfrac13B(x\star x,x)=tC_0(x)=C(x)$. \Cref{thm:unitization}
+now builds a cubic Jordan algebra $J_{\hh}$.
+
+The algebra $\hh\cong\ff$ preserves $B$ and $C$,
+hence $\star$. So it lies in $\Der(J_{\hh})$, and it acts irreducibly on $V$. On the
+spin branch of \Cref{thm:dichotomy} $\Der(J)$ acts reducibly on
+$V\cong1\oplus25$, so $J_{\hh}$ is Albert.
+
+If we replace $t$ by $-t$, then $\star$ becomes
+$-\star$ and $B$ stays the same, and $ae+x\mapsto ae-x$ is
+an isomorphism.
+\end{proof}
+
+The remaining constructions differ only in how $\hh$ is given. It can be the image of a projector, the
+complement of a $273$-dimensional space, an eigenspace of an operator, or the kernel of a defect
+map. In
+\Cref{cor:projector} to \Cref{cor:defectonly}, $k$ and $(V,B)$ are as in
+\Cref{thm:fiftytwo}. In particular $k$ is algebraically closed.
+
+\begin{corollary}[Projector]\label{cor:projector}
+Let $P\colon\Lambda^2V\to\Lambda^2V$ satisfy $P^2=P$ and $\rank P=52$, and put
+$\hh=\im P$. If $\hh$ is bracket closed and acts irreducibly on $V$, then
+\Cref{thm:fiftytwo} applies and $P$ constructs an Albert algebra. Bracket
+closure is the polynomial condition
+\begin{equation}\label{eq:closure}
+  (I-P)[PX,PY]=0\qquad\text{for all }X,Y\in\Lambda^2V .
+\end{equation}
+Self-adjointness of $P$ is \emph{not} needed for the reconstruction. It is
+needed only if one also wants $\ker P=\hh^{\perp}$ and the orthogonal reading
+$\Lambda^2V=52\oplus273$.
+\end{corollary}
+
+\begin{corollary}[Embedded 273]\label{cor:embedded}
+Let $W\subseteq\Lambda^2V$ have $\dim W=273$ and put $\hh=W^{\perp}$. Since
+the form \eqref{eq:lambdaform} on $\Lambda^2V$ is nondegenerate,
+$\dim\hh=325-273=52$ whether or not $W$ is itself nondegenerate. If $\hh$ is
+bracket closed and acts irreducibly on $V$, then $W$ constructs an Albert
+algebra.
+\end{corollary}
+
+An abstract $273$-dimensional vector space is not enough. The construction uses its embedding in
+$\Lambda^2V$, the ambient form, and the bracket closure of the complement.
+
+\begin{corollary}[Two-level operator]\label{cor:spectral}
+Let $K\colon\Lambda^2V\to\Lambda^2V$ be self-adjoint with
+$(K-\alpha I)(K-\beta I)=0$ and $\alpha\neq\beta$. If the $\alpha$-eigenspace
+has dimension $52$, is bracket closed and acts irreducibly on $V$, then
+$P=(K-\beta I)/(\alpha-\beta)$ is a projector as in \Cref{cor:projector} and
+$K$ constructs an Albert algebra. This covers a cross-Casimir operator, a
+curvature operator, a defect-derived operator, and any learned two-level
+operator whose $52$-eigenspace is bracket closed and acts irreducibly on~$V$.
+\end{corollary}
+
+\begin{corollary}[Curvature]\label{cor:curvconstruct}
+Let $R\colon\Lambda^2V\to\Lambda^2V$ be a self-adjoint algebraic curvature
+operator with $R^2=\kappa R$, $\kappa\neq0$, and $\rank R=52$. If $\im R$ is
+bracket closed and acts irreducibly on $V$, then $P=\kappa^{-1}R$ constructs
+an Albert algebra. If $R=\Rstar$ arises from an eiconal product by
+\Cref{thm:curvature}, bracket closure is automatic and $\rank R=52$ alone
+proves Albert by \Cref{cor:currank}.
+\end{corollary}
+
+\begin{corollary}[Defect only]\label{cor:defectonly}
+Let $(V,B)$ be a $26$-dimensional nondegenerate quadratic space, let $C$ be an
+arbitrary nonzero cubic form, define $\star$ by $B(x\star x,y)=dC_x(y)$ and
+let $D_c$ be the associated defect. If $\dim\ker D_c=52$ and $\ker D_c$ acts
+irreducibly on $V$, then the line $kC$, after normalization, constructs an
+Albert algebra.
+\end{corollary}
+
+\begin{proof}\sloppy
+$\ker D_c$ is the annihilator in $\so(V,B)$ of the tensor $c$. So it is a Lie
+subalgebra, and \Cref{thm:fiftytwo} identifies it with $\ff$. By
+\Cref{prop:invariants} the invariant cubics form a line, so $C$ spans it,
+and the normalization of \Cref{thm:fiftytwo} applies to $C$ itself.
+If also
+$\Spec(D_c^{*}D_c)=\{0^{52},\lambda^{273}\}$ with
+$\lambda\neq0$, then $\Pi_{52}=I-\lambda^{-1}D_c^{*}D_c$, so the defect tensor gives the projector of
+rank $52$ explicitly. Once $C$ is
+normalized so that \eqref{eq:E} holds, \Cref{cor:universal} gives $\lambda=18$;
+for $tC$ in place of $C$ the value is $18t^2$.
+\end{proof}
+
+\begin{remark}[When irreducibility is needed]\label{rem:twostrengths}
+If we already know the eiconal identities \eqref{eq:M} and \eqref{eq:E}, then
+$\dim\ker D_c=52$ is enough and no irreducibility is required. That is
+\Cref{cor:central}. For an arbitrary cubic tensor the irreducibility
+hypothesis is needed, and \Cref{cor:defectonly} is the correct
+statement. For example, let $B(x,x)=\sum_{i=0}^{25}x_i^2$ and
+$C(x)=x_0\sum_{i=1}^{25}m_ix_i^2$, where the $m_i$ are the numbers $1,\dots,8$, taken
+$9,4,4,3,2,1,1,1$ times. An $A\in\so(V,B)$ that annihilates $C$ kills the first basis vector $e_0$
+and mixes only coordinates with the same $m_i$, so
+$\dim\ker D_c=36+6+6+3+1=52$. But $e_0\star e_0=0$, so no multiple of $C$ satisfies \eqref{eq:E}.
+
+Over $\mathbb{R}$ with $B$ positive definite, irreducibility may be
+replaced by
+\begin{equation}\label{eq:realsubstitute}
+  \dim(\Sym^2V^{*})^{\hh}=1.
+\end{equation}
+A representation that preserves a positive definite form decomposes
+orthogonally, and each summand contributes an independent invariant quadratic
+form. So \eqref{eq:realsubstitute} leaves only one summand. The irreducibility obtained this way is
+over $\mathbb{R}$, but with
+$\dim\hh=52$ it persists over $\mathbb{C}$, as \Cref{thm:fiftytwo} requires.
+
+To see this, suppose that $V\otimes\mathbb{C}$ is reducible. Since $\hh$ is compact,
+$V\otimes\mathbb{C}$ is then $U\oplus U^{*}$ with $\dim U=13$. (The
+form $2U$ with $U$ symplectic is excluded because $13$ is odd.) So
+$\hh\otimes\mathbb{C}$ acts faithfully and irreducibly on $U$. Its center
+has dimension at most $1$. Its semisimple part is simple,
+because $13$ is prime, and has dimension $51$ or $52$. But no simple Lie algebra has
+dimension $51$, and $\ff$ has no nontrivial
+$13$-dimensional module.
+\end{remark}
+
+\begin{corollary}[From an abstract $F_4$]\label{cor:abstractf4}
+Let $\gfr$ be a simple Lie algebra of type $F_4$ over an algebraically closed
+field of characteristic zero. Build its minimal module $V=L(\omega_4)$ of
+dimension $26$, solve the invariant linear equations for
+$B\in(\Sym^2V^{*})^{\gfr}$ and $C\in(\Sym^3V^{*})^{\gfr}$ (both spaces are
+one-dimensional), normalize by \eqref{eq:E}, and apply
+\Cref{thm:unitization}. The result is an Albert algebra. The route
+$\ff\to26\to(B,C)\to J$ is completely algorithmic: root datum, highest-weight
+module, two linear systems, one scalar normalization.
+\end{corollary}
+
+\section{The bare-cubic constructor}
+\label{sec:barecubic}
+
+\Cref{thm:fiftytwo} takes a Lie algebra inside $\so(V,B)$ as input, so the quadratic form $B$ is
+given. Now only a cubic form $C$ on $V$ is given, and nothing else. We find a quadratic form from
+$C$. The linear maps $A$ with $dC_x(Ax)=0$ for all $x$ are the infinitesimal symmetries of $C$. They
+form a Lie algebra, the infinitesimal stabilizer of $C$. If this is $\ff$, it
+also leaves a quadratic form invariant, which is unique up to a factor. The factor is then fixed by
+\eqref{eq:E}, up to a cube root of unity.
+
+\begin{theorem}{Bare cubic on a 26-space}{barecubic}
+Let $k$ be algebraically closed of characteristic zero, let $V$ be
+$26$-dimensional, and let $C\in\Sym^3V^{*}$ be nonzero with infinitesimal
+stabilizer $\hh_C=\{A\in\gl(V):A\cdot C=0\}$. Assume
+\[
+  \dim\hh_C=52 \qquad\text{and}\qquad \hh_C \text{ acts irreducibly on }V .
+\]
+Then $\hh_C\cong\ff$, the space $(\Sym^2V^{*})^{\hh_C}$ is a line spanned by a
+nondegenerate form $B_0$, and $C$ determines an Albert algebra up to
+isomorphism after a choice of cube root. The isomorphism class does not depend
+on that choice.
+\end{theorem}
+
+\begin{proof}
+\step{$\hh_C\cong\ff$}
+An infinitesimal scalar $aI$ acts on a cubic by $3aC$. Since $C\neq0$ is preserved
+exactly, $a=0$, so $\hh_C$ contains no nonzero scalar.
+\Cref{blem:rigidity} gives $\hh_C\cong\ff$ with $V\cong V_{\omega_4}$.
+
+\step{the invariant quadratic}
+By \Cref{prop:invariants}, $(\Sym^2V^{*})^{\hh_C}=kB_0$. Its radical is an
+$\hh_C$-submodule of the irreducible $V$, and $B_0\neq0$, so the radical is
+zero and $B_0$ is nondegenerate.
+
+\step{normalize}
+Define $\star_0$ by $B_0(x\star_0x,y)=dC_x(y)$ and polarize. As in
+\Cref{thm:fiftytwo}, comparison with the standard model gives a nonzero
+$r_0$ with $x\star_0(x\star_0x)=r_0B_0(x,x)x$. Choose $\lambda$ with
+\begin{equation}\label{eq:cuberoot}
+  \lambda^3=6r_0,
+\end{equation}
+and set $B=\lambda B_0$, $\star=\lambda^{-1}\star_0$. If $B_0$ is replaced by $sB_0$
+with $s\in k^{\times}$, then $\star_0$ becomes $s^{-1}\star_0$ and $r_0$ becomes
+$s^{-3}r_0$, so the three possible forms $\lambda B_0$ stay the same. The cubic is
+unchanged,
+$\tfrac13B(x\star x,x)=\tfrac13B_0(x\star_0x,x)=C(x)$, and
+\[
+  x\star(x\star x)=\lambda^{-2}r_0B_0(x,x)x=\lambda^{-3}r_0B(x,x)x
+  =\tfrac16B(x,x)x .
+\]
+So $(V,B,\star)$ is a nondegenerate eiconal algebra, and
+\Cref{thm:unitization} produces $J_C=ke\oplus V$ with
+\begin{equation}\label{eq:JC}
+  N_C(ae+x)=a^3-\tfrac a2B(x,x)+C(x).
+\end{equation}
+Since $\hh_C\cong\ff$ preserves $B$ and $C$, it lies in $\Der(J_C)$ and acts
+irreducibly on $V$, so $J_C$ is Albert by \Cref{thm:dichotomy}.
+
+\step{independence of the cube root}
+If $\lambda'$ is another solution of \eqref{eq:cuberoot} then
+$\lambda'=\mu\lambda$ with $\mu^3=1$, so
+$B_{\lambda'}=\mu B_\lambda$ and $\star_{\lambda'}=\mu^{-1}\star_\lambda$.
+The map
+\begin{equation}\label{eq:cuberootiso}
+  \phi_\mu\colon J_\lambda\longrightarrow J_{\lambda'},
+  \qquad \phi_\mu(ae+x)=ae+\mu x
+\end{equation}
+is an isomorphism. The scalar components match because
+$\mu^2\cdot\mu=\mu^3=1$, and the trace-zero components match because
+$\mu^2\cdot\mu^{-1}=\mu$. Its inverse is $ae+x\mapsto ae+\mu^{-1}x$.
+\end{proof}
+
+\begin{remark}[The factor in each direction]\label{rem:direction}
+In \eqref{eq:cuberootiso} the factor is $\mu$ in the direction
+$J_\lambda\to J_{\lambda'}$ and $\mu^{-1}$ in the direction
+$J_{\lambda'}\to J_\lambda$, so a formula for the map has to say which direction is meant.
+To check the factor, let $\phi_\nu(ae+x)=ae+\nu x$ and take $z=ae+x$, $w=be+y$. The product
+$\phi_\nu(z)\circ'\phi_\nu(w)$ in $J_{\lambda'}$ has scalar part
+$ab+\tfrac13\nu^2\mu B(x,y)$ and trace-zero part
+$\nu(ay+bx)+\nu^2\mu^{-1}(x\star y)$. For an isomorphism we need $\nu^2\mu=1$ and
+$\nu^2\mu^{-1}=\nu$, so $\nu=\mu^{-2}=\mu$.
+\end{remark}
+
+\begin{remark}[Descent]
+Over a field that is not algebraically closed, the cube root in
+\eqref{eq:cuberoot} is part of the descent data and not only a choice of notation, and
+\Cref{thm:barecubic} is a statement after scalar extension. The
+descent needs a separate statement. We do not treat it here.
+\end{remark}
+
+\section{The 27-dimensional counterpart}
+\label{sec:e6}
+
+There is a parallel theorem for a cubic form $N$ on a $27$-space, with $78$ in place of $52$
+and $E_6$ in place of $F_4$. It recovers less, because $N$ does not say which vector is the unit.
+
+A small example shows this. Take $N(x)=x_1x_2x_3$ on $k^3$. The usual product
+$(x_1y_1,x_2y_2,x_3y_3)$ has the unit $(1,1,1)$. The product
+$(\tfrac12x_1y_1,\,x_2y_2,\,2x_3y_3)$ has the unit $(2,1,\tfrac12)$. For both of them $N$ is the norm,
+with $N(xy)=N(x)N(y)$. In the same way, if $N$ is the norm of an Albert algebra, every point $e$
+with $N(e)\neq0$ can be made the unit of an Albert algebra, with the norm $N/N(e)$. Algebras that come
+in this way from one cubic form with different units are called \emph{isotopic}, and a cubic form with a chosen unit, or basepoint, is
+called \emph{based}.
+
+So the product on the $27$-space is recovered only up to isotopy, and what is missing is exactly the
+basepoint. Here $k$ is
+algebraically closed, and then all Albert algebras are isomorphic
+(\Cref{thm:coordinates}). So what a bare cubic leaves open is not the abstract
+algebra but the unit, and with it the product on the given space.
+
+\begin{theorem}{Bare cubic on a 27-space}{e6}
+Let $k$ be algebraically closed of characteristic zero, let $W$ be
+$27$-dimensional, and let $N\in\Sym^3W^{*}$ be nonzero with infinitesimal
+stabilizer $\hh_N$. Assume $\dim\hh_N=78$ and $\hh_N$ acts irreducibly on $W$.
+Then
+\begin{esenumerate}
+  \item[(i)] $\hh_N\cong\ee$ and $W$ is a minimal $27$-dimensional $E_6$-module;
+  \item[(ii)] $N$ is the Cartan cubic, so it fixes an isotopy class of Albert
+    algebras on $W$;
+  \item[(iii)] any $e$ with $N(e)\neq0$ picks a unital Albert algebra in it.
+\end{esenumerate}
+\end{theorem}
+
+\vspace{-0.4em}
+
+\begin{proof}
+\step{semisimple and simple}
+As in \Cref{thm:barecubic}, $\hh_N$ contains no nonzero scalar, because it preserves a nonzero
+cubic exactly. So $\hh_N$ is semisimple. If $\hh_N$ had $r>1$ simple factors,
+then $W$ would be an outer tensor product, and the only factorizations of
+$27$ into factors $\ge2$ are $3\cdot9$ and $3\cdot3\cdot3$. A simple Lie
+algebra with a nontrivial three-dimensional module is $\slL_2$ or $\slL_3$, of
+dimension $3$ or $8$. In the $3\cdot9$ case the second factor would have
+dimension $78-3=75$ or $78-8=70$, and neither is the dimension of a simple Lie
+algebra. In the $3\cdot3\cdot3$ case the total dimension is at most
+$8+8+8=24\neq78$. So $\hh_N$ is simple.
+
+\step{identify}
+The simple Lie algebras of dimension $78$ are of types $B_6$, $C_6$ and $E_6$.
+The smallest nontrivial $B_6$-modules have dimensions $13,64,78,90,\dots$ and
+the smallest nontrivial $C_6$-modules $12,65,78,\dots$, so neither has a
+$27$-dimensional irreducible \cite{Bourbaki,OV90}. Hence $\hh_N\cong\ee$, and
+its $27$-dimensional irreducibles are the two minimal modules.
+
+\step{(ii)}
+$\Sym^2(27)\cong\overline{27}\oplus351'$ for $E_6$, so
+$\Hom_{E_6}(\Sym^2W,W^{*})$ is one-dimensional and the space of invariant
+cubics on $W$ is a line. Thus $N$ is a nonzero multiple of the transported
+Cartan cubic, and over an algebraically closed field the scalar is absorbed by
+rescaling $W$, since $C(tx)=t^3C(x)$.
+
+\step{(iii)}
+Choose $e$ with $N(e)\neq0$ and normalize $\widehat N=N/N(e)$, so
+$\widehat N(e)=1$. By transport from the standard Cartan cubic on the Albert
+algebra, $e$ is an invertible point. Springer's basepoint construction
+\eqref{eq:springer} then produces a cubic Jordan algebra with identity $e$ and norm
+$\widehat N$, which is an Albert algebra.
+
+Two regular basepoints give isotopic
+algebras. The group of linear bijections that preserve the norm of an Albert
+algebra is of type $E_6$. It acts transitively on each level set $N=c$ with
+$c\neq0$, and scalars take one of these level sets to another. If we fix
+both the norm and the unit, we get the automorphism group, of type $F_4$
+\cite[\S7]{SV00}. So norm isomorphism determines isotopy, and norm plus
+basepoint determines Jordan isomorphism.
+\end{proof}
+
+\begin{corollary}[From $78$ to $52$ dimensions]\label{cor:basepoint}
+$\dim E_6-\dim F_4=78-52=26$, and the $26$ is exactly the traceless module
+$V$ of \Cref{thm:unitization}. Unbased cubic data on a $27$-space recovers the
+Albert product on it up to isotopy; based cubic data recovers the product itself.
+\end{corollary}
+
+\begin{schemfigure}
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\footnotesize},
+  box/.style={draw=schemInk, line width=0.5pt, rounded corners=1pt,
+              fill=schemPaper, inner sep=3.6pt, align=center, minimum height=6.4mm},
+  hub/.style={draw=schemInk, line width=0.8pt, fill=schemActive!14,
+              inner sep=5pt, align=center},
+  ar/.style={draw=schemInk, line width=0.5pt,
+             -{Stealth[length=4pt,width=3pt]}}
+]
+\node[box] (cub)  at (0,4.05)  {bare cubic $C$ on $26$\\ $\dim\LieStab=52$};
+\node[box] (proj) at (0,3.00)  {projector $P$, $\rank52$};
+\node[box] (w273) at (0,1.95)  {embedded $273$};
+\node[box] (spec) at (0,0.90)  {two-level $K$};
+\node[box] (curv) at (0,-0.15) {curvature $R$, $\rank52$};
+\node[box] (defo) at (0,-1.20) {defect $\dim\ker D_c=52$};
+\node[box] (f4)   at (0,-2.25) {abstract $\ff$};
+
+\node[hub]  (hub)  at (4.35,0.90) {$\hh\subseteq\so(V,B)$\\ $\dim52$, bracket closed,\\ irreducible};
+\node[box]  (bc)   at (8.55,2.25) {$(B,C)$ each a line\\ $+$ eiconal scale};
+\node[box]  (eic)  at (8.55,0.90) {$(V,B,\star)$ eiconal};
+\node[box]  (alb)  at (8.55,-0.35) {Albert $J=ke\oplus V$};
+
+\foreach \s in {cub,proj,w273,spec,curv,defo}{\draw[ar] (\s.east) -- (hub);}
+\draw[ar] (f4.east) -- (hub.south);
+\draw[ar] (hub) -- (bc);
+\draw[ar] (bc)  -- (eic);
+\draw[ar] (eic) -- (alb);
+
+\node[box] (e6in) at (0,-3.55) {cubic $N$ on $27$\\ $\dim\LieStab=78$};
+\node[box] (e6ot) at (8.55,-3.55) {Albert isotopy class};
+\node[box] (e6un) at (8.55,-4.75) {$+$ basepoint $N(e)\neq0$};
+\draw[ar] (e6in) -- node[above,font=\scriptsize] {$\ee$ on the minimal $27$} (e6ot);
+\draw[ar] (e6ot) -- (e6un);
+
+\node[font=\scriptsize, text=schemMuted, anchor=west] at (4.55,-0.30)
+  {\Cref{blem:rigidity}};
+\node[font=\scriptsize, text=schemMuted, anchor=west] at (8.70,1.46)
+  {\Cref{prop:invariants}};
+\node[font=\scriptsize, text=schemMuted, anchor=west] at (8.70,0.28)
+  {\Cref{thm:unitization}};
+\end{tikzpicture}
+\end{schemfigure}
+\schemcap{FIG.\ 3}{The constructions for algebraically closed $k$, and how they depend on one another.
+Under the conditions stated in the text each of the seven inputs gives the same object, a
+$52$-dimensional bracket-closed irreducible subalgebra of $\so(V,B)$. From there on the route to the
+Albert algebra is the same for all. The $27$-dimensional
+row runs in parallel and stops one step earlier, at an isotopy class. The last step is the choice of
+a basepoint, and it accounts for the missing $26=78-52$ dimensions.}
+
+\needspace{16\baselineskip}
+\section{What is proved and what is open}
+\label{sec:status}
+
+\subsection{Proved here}
+
+The following are established under the stated hypotheses, relative to three
+standard results that we use without proof: Springer's cubic construction, the
+classification of semisimple Jordan algebras of degree three, and the
+classification and small representations of simple Lie algebras. Smaller standard facts, such as
+the invariants of $\ff$ on $V$ and the theorem that the derivations of a semisimple
+Jordan algebra are inner, are cited where they are used. Not everything
+in the list is new; see \Cref{sec:standard}.
+
+\begin{esitemize}
+  \item The equivalence $(V,B,\star)\leftrightarrow(J,N,e)$ of
+        \Cref{thm:unitization}, with the exact normalization
+        \eqref{eq:product}--\eqref{eq:sharp}.
+  \item Generic degree exactly three (\Cref{lem:degree}). The classification step needs this, and
+        it excludes $\Jspin(26)$.
+  \item The dichotomy (\Cref{thm:dichotomy}), over an arbitrary field of
+        characteristic zero, with the descent argument.
+  \item $\ker D_c=\Der(J)=\im\Rstar$ (\Cref{thm:defectkernel},
+        \Cref{thm:curvature}), by an algebraic argument valid over any field
+        of characteristic zero.
+  \item The trace formulas \eqref{eq:csq}, \eqref{eq:trR}, \eqref{eq:trDD} for
+        arbitrary nondegenerate eiconal algebras in arbitrary dimension, and the resulting
+        spectral constants $\kappa\in\{\tfrac32,\tfrac12\}$ and
+        $\lambda=18$ (\Cref{thm:spectral}, \Cref{cor:universal}).
+  \item The relation \eqref{eq:defectidentity} between $D_c^{*}D_c$, $\Rstar$
+        and $L_\rho$, and \Cref{thm:tracevector}: for $n\ge3$ the vector $\rho$
+        decides between a simple $J$ and $k\oplus\Jspin(n-1)$, and
+        $\lambda=(n+10)/2$ in both cases. This part uses neither classification.
+  \item The converse for $n\ge3$: \eqref{eq:defectidentity} together with
+        $D_c\Rstar=0$ implies \eqref{eq:E} (\Cref{prop:converse}). The proof uses
+        the Peirce decomposition and none of the three results above.
+  \item For $\rho=0$ and $n\ge3$: $n\in\{5,8,14,26\}$ (\Cref{thm:fourdims}), and
+        for $n=26$ an isomorphism $J\otimes\bar k\cong H_3(\Oct)$ with the
+        octonions built from $\star$ (\Cref{thm:coordinates}). The proofs use
+        \eqref{eq:M}, \eqref{eq:E}, the product \eqref{eq:product} and linear
+        algebra over $\bar k$, and none of the three results above. With
+        \Cref{thm:tracevector} and the exceptionality of $H_3(\Oct)$, which is
+        cited, they give a proof of \Cref{thm:dichotomy} that uses neither
+        classification.
+  \item The six criteria of \Cref{thm:recognition}, the test by Glennie's
+        $G_8$ with a nonzero value on $H_3(\Oct)$ (\Cref{rem:glennie}), and the
+        constructions of \Cref{sec:constructors}--\Cref{sec:e6}.
+\end{esitemize}
+
+\subsection{Open}
+
+\begin{esitemize}
+  \item \textit{Removing irreducibility.} For an arbitrary projector or cubic
+        tensor, the proofs need irreducibility as a hypothesis. Over $\mathbb{R}$
+        with $B$ definite it can be replaced by \eqref{eq:realsubstitute}. In
+        general it may be possible to replace it by a commutant condition or a polynomial
+        Casimir relation, but no such criterion is proved here.
+  \item \textit{Simplicity without the eiconal identity.} For a nondegenerate
+        eiconal algebra of dimension $n\ge3$, simplicity is the linear condition
+        $\rho=0$ on the cubic tensor (\Cref{thm:tracevector}). The
+        reconstructions that start from a cubic without \eqref{eq:E} still need
+        irreducibility, or something in its place, as a separate condition.
+  \item \textit{Characteristic three.} There $\Tr(e)=3=0$, so $J=ke\oplus V$
+        does not split and the whole passage from $27$ to $26$ dimensions fails. The right
+        object to start from is presumably an extension
+        $0\to ke\to J\to V\to 0$ with quadratic polynomial-law data rather than
+        an ordinary $26$-dimensional product. Nothing in this paper applies there.
+  \item \textit{An abstract $273$.} A $273$-dimensional vector space without
+        its embedding in $\Lambda^2V$ remains insufficient, and no construction in
+        this paper starts from the $273$ alone.
+\end{esitemize}
+
+\section*{The use of AI}
+
+Large language models were used in the work on this paper. In December 2026 Anthropic's Claude,
+through Claude Code, reviewed this paper and corrected what the review showed to be wrong. It
+also proved in Lean the statements that the README files in \texttt{lean/EiconalAlgebra} and
+\texttt{lean/F4Rigidity} and \texttt{lean/BareCubic}, in the repository \href{https://github.com/johnzfitch/lean-proofs}{\texttt{lean-proofs}}, list as
+proved. On 25~December 2026, at my request, it rewrote the text to make it simpler to read. The
+results on the case $\rho=0$ were found in the review and added by Claude. Responsibility for
+the content, and for any error that remains, is mine.
+
+\appendix
+
+\section{The checks in exact arithmetic}
+\label{sec:verify}
+
+The entries of \Cref{tab:ledger} were checked in exact rational arithmetic, except the
+generic degree (\Cref{lem:degree}), simplicity and speciality (\Cref{thm:recognition}); for
+$\Lambda^2V$ the dimensions were checked. The models are explicit, one for each branch, over
+$\mathbb{Q}$: the definite $H_3(\Oct)$ built by Cayley--Dickson doubling from
+the rational quaternions, and $\mathbb{Q}\oplus\Jspin(25)$ with $q$ the sum of
+$25$ squares. Both have positive definite trace form, so $B$ is definite and
+the constructions of \Cref{sec:ledger} are all available over $\mathbb{Q}$.
+The identities were checked in \texttt{fractions.Fraction} throughout. Floating point
+entered only two of the checks below, the singular-value ranks and the independent computation of
+$\Tr(D_c^{*}D_c)$.
+
+\begin{esitemize}
+  \item \textit{The eiconal identities.} Metric associativity \eqref{eq:M} and the
+        full polarization \eqref{eq:polarized} were checked exhaustively on all
+        $26^3$ basis triples of each model. \eqref{eq:E}, \eqref{eq:pde},
+        the unitized product \eqref{eq:product} against the original Jordan
+        product, and the adjoint identity $z^{\#\#}=N(z)z$ were checked at
+        random rational points. Both models pass every check. So both branches of the
+        dichotomy occur, as stated in \Cref{ex:branches}.
+  \item \textit{Ranks.} $\dim\ker D_c$ and $\rank\Rstar$ were computed twice.
+        Gaussian elimination over $\mathbb{F}_p$ at two primes gives
+        $\rank_p\le\rank_{\mathbb{Q}}$ for an integer matrix. So a mod-$p$ rank
+        of $52$ for $\Rstar$ certifies $\rank_{\mathbb{Q}}\Rstar\ge52$, and a
+        mod-$p$ nullity of $52$ for $D_c$ certifies
+        $\dim\ker_{\mathbb{Q}}D_c\le52$. By \Cref{thm:curvature},
+        $\im\Rstar\subseteq\ker D_c$, so both
+        are exactly $52$. The same argument gives $300$ on the spin branch.
+        Float64 singular-value ranks agree in every case.
+  \item \textit{The traces.} $\rho$, $\Tr M$, $\|c\|^2$ and $\Tr\Rstar$
+        were computed exactly and agree with \eqref{eq:trM}, \eqref{eq:csq}
+        and \eqref{eq:trR}. $\Tr(D_c^{*}D_c)$ was computed independently in a
+        $B$-orthonormal frame by summing $\|D_cA\|^2$ over a basis of
+        $\so(V,B)$. This computation has no step in common with the contraction
+        proof of \Cref{prop:defecttrace}. It gives $4914$ and $450$, matching
+        \eqref{eq:trDD} to machine precision.
+  \item \textit{Projector form.} $\Rstar^2=\kappa\Rstar$ was verified with
+        $\kappa=\tfrac32$ and $\tfrac12$ respectively, and
+        $\Tr\Rstar/\rank\Rstar$ agrees.
+  \item \textit{The properties that separate the branches.} $\dim(\Sym^2V^{*})^{\Der(J)}$ is $1$
+        and $2$. The Peirce profile at a primitive idempotent is $(1,16,10)$ on
+        the Albert branch, and $(1,0,26)$ and $(1,24,2)$ at the two kinds of
+        primitive idempotent on the other.
+  \item \textit{The metric trace vector.} $\rho=0$ was confirmed on the Albert
+        branch and $\rho\neq0$ with $B(\rho,\rho)=96$ on the spin branch. In
+        \Cref{thm:spectral} the traces on the two branches differ only through this number.
+\end{esitemize}
+
+\noindent\textit{The script supplied.} The file
+\texttt{code/verify\_eiconal26.py} is a reconstruction, written on 22 December
+2026 from the text of this paper. The original script was not
+found, and the list above describes the original checks, not this file. The
+reconstruction covers every item of the list, except that it does not repeat
+the singular-value check. It is exact throughout: tensors are integer arrays
+with stated denominators, and the random points use
+\texttt{fractions.Fraction}. In particular it obtains the traces $4914$ and
+$450$ as exact rationals. It also checks \eqref{eq:defectidentity} and the
+operator formulas and constants of \Cref{thm:tracevector} on both branches,
+with definite and indefinite forms, on
+$H_3$ of the rationals, a quadratic field and the quaternions, and on
+$\mathbb{Q}\oplus\Jspin(m)$ for $m=2,3,4,7,12,13$, and it checks the example
+with $n=9$ after \Cref{prop:defecttrace}. The recorded output,
+\texttt{code/verify\_eiconal26\_output.txt}, reports no failure.
+
+Under the conventions of
+\Cref{prop:defecttrace} the constant $\lambda$ is $18$ and not $2$. The value
+$2$ belongs to the rescaled defect $\widehat D_c=\tfrac13D_c$ of \Cref{rem:lambdanorm}, and this
+rescaling accounts for the whole factor of nine.
+
+\begin{thebibliography}{99}
+
+\bibitem{Albert34}
+A. A. Albert, \emph{On a certain algebra of quantum mechanics}, Ann. of Math.
+(2) \textbf{35} (1934), 65--73.
+
+\bibitem{Bourbaki}
+N. Bourbaki, \emph{Groupes et alg\`ebres de Lie}, Chapitres 1--3 and 7--8,
+Hermann/Springer.
+
+\bibitem{Chevalley-Schafer50}
+C. Chevalley and R. D. Schafer, \emph{The exceptional simple Lie algebras $F_4$
+and $E_6$}, Proc. Natl. Acad. Sci. USA \textbf{36} (1950), 137--141.
+
+\bibitem{Cvitanovic08}
+P. Cvitanovi\'c, \emph{Group Theory: Birdtracks, Lie's, and Exceptional
+Groups}, Princeton University Press, 2008.
+
+\bibitem{EO00}
+A. Elduque and S. Okubo, \emph{On algebras satisfying $x^2x^2=N(x)x$}, Math. Z.
+\textbf{235} (2000), 275--314.
+
+\bibitem{Fox21}
+D. J. F. Fox, \emph{Harmonic cubic homogeneous polynomials such that the
+norm-squared of the Hessian is a multiple of the Euclidean quadratic form},
+Anal. Math. Phys. (2021); arXiv:1905.00071.
+
+\bibitem{FT26}
+D. J. F. Fox and V. G. Tkachev, \emph{Radial $\infty$-Hsiang algebras of
+submaximal Peirce complexity}, arXiv:2612.37831, 2026.
+
+\bibitem{Glennie66}
+C. M. Glennie, \emph{Some identities valid in special Jordan algebras but not
+valid in all Jordan algebras}, Pacific J. Math. \textbf{16} (1966), 47--59.
+
+\bibitem{GPR}
+S. Garibaldi, H. P. Petersson and M. L. Racine, \emph{Albert Algebras over
+Commutative Rings}, Cambridge University Press, 2024.
+
+\bibitem{Hildebrand15}
+R. Hildebrand, \emph{Centro-affine hypersurface immersions with parallel cubic
+form}, Beitr. Algebra Geom. \textbf{56} (2015), 593--640; arXiv:1208.1155.
+
+\bibitem{Jacobson68}
+N. Jacobson, \emph{Structure and Representations of Jordan Algebras}, AMS
+Colloquium Publications \textbf{39}, 1968.
+
+\bibitem{JvNW34}
+P. Jordan, J. von Neumann and E. Wigner, \emph{On an algebraic generalization
+of the quantum mechanical formalism}, Ann. of Math. (2) \textbf{35} (1934),
+29--64.
+
+\bibitem{Kobayashi26}
+S. Kobayashi, \emph{Structure of Riemannian manifolds with parallel cubic form
+and constant affine curvature}, arXiv:2612.28120, 2026.
+
+\bibitem{Mars66}
+J. G. M. Mars, \emph{Les nombres de Tamagawa de certains groupes exceptionnels},
+Bull. Soc. Math. France \textbf{94} (1966), 97--140.
+
+\bibitem{McC69}
+K. McCrimmon, \emph{The Freudenthal--Springer--Tits constructions of
+exceptional Jordan algebras}, Trans. Amer. Math. Soc. \textbf{139} (1969),
+495--510.
+
+\bibitem{McCrimmon04}
+K. McCrimmon, \emph{A Taste of Jordan Algebras}, Springer, 2004.
+
+\bibitem{MO93}
+K. Meyberg and J. M. Osborn, \emph{Pseudo-composition algebras}, Math. Z.
+\textbf{214} (1993), 67--78.
+
+\bibitem{OV90}
+A. L. Onishchik and E. B. Vinberg, \emph{Lie Groups and Algebraic Groups},
+Springer, 1990.
+
+\bibitem{Petersson19}
+H. P. Petersson, \emph{A survey on Albert algebras}, Transform. Groups
+\textbf{24} (2019), 219--278.
+
+\bibitem{Springer59}
+T. A. Springer, \emph{On a class of Jordan algebras}, Indag. Math. \textbf{21}
+(1959), 254--264.
+
+\bibitem{Springer62}
+T. A. Springer, \emph{Characterization of a class of cubic forms}, Indag.
+Math. \textbf{24} (1962), 259--265.
+
+\bibitem{Springer73}
+T. A. Springer, \emph{Jordan Algebras and Algebraic Groups}, Springer, 1973.
+
+\bibitem{SV00}
+T. A. Springer and F. D. Veldkamp, \emph{Octonions, Jordan Algebras and
+Exceptional Groups}, Springer Monographs in Mathematics, 2000.
+
+\bibitem{TK10}
+V. G. Tkachev, \emph{A generalization of Cartan's theorem on isoparametric
+cubics}, Proc. Amer. Math. Soc. \textbf{138} (2010), 2889--2895.
+
+\bibitem{TK14}
+V. G. Tkachev, \emph{A Jordan algebra approach to the cubic eiconal equation},
+J. Algebra \textbf{419} (2014), 34--51.
+
+\bibitem{TK16}
+V. G. Tkachev, \emph{Addendum to ``A Jordan algebra approach to the cubic
+eiconal equation''}, J. Algebra \textbf{449} (2016), 774.
+
+\end{thebibliography}
+
+\end{document}
